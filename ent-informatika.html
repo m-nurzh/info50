@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕНТ Информатика — дайындық</title>
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#fffdf8; --ink:#1d2433; --muted:#6b7385; --line:#e4dfd4;
+  --accent:#0f6e6e; --accent-2:#e3f1ef; --gold:#c98a12; --gold-2:#fbf1dc;
+  --ok:#2f8a4c; --ok-2:#e5f4ea; --bad:#c2412d; --bad-2:#fbe9e5;
+  --radius:14px; --shadow:0 1px 2px rgba(29,36,51,.05),0 4px 16px rgba(29,36,51,.06);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#14171d; --paper:#1c2028; --ink:#e8e6e1; --muted:#9aa1ae; --line:#2c323d;
+  --accent:#4fb8b0; --accent-2:#1d3433; --gold:#e0aa45; --gold-2:#352c1a;
+  --ok:#5cc07b; --ok-2:#1c3324; --bad:#ec7a66; --bad-2:#3a221e; --shadow:none;}}
+:root[data-theme=dark]{--bg:#14171d; --paper:#1c2028; --ink:#e8e6e1; --muted:#9aa1ae; --line:#2c323d;
+  --accent:#4fb8b0; --accent-2:#1d3433; --gold:#e0aa45; --gold-2:#352c1a;
+  --ok:#5cc07b; --ok-2:#1c3324; --bad:#ec7a66; --bad-2:#3a221e; --shadow:none;}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.45);display:grid;place-items:center;padding:20px}
+.modal .card{max-width:420px;width:100%}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+code,pre{font-family:var(--mono);font-size:.9em}
+code{background:var(--accent-2);padding:1px 5px;border-radius:5px}
+pre{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px;overflow:auto;white-space:pre}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 13px var(--mono)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:none;padding:8px 12px;border-radius:9px;color:var(--muted);white-space:nowrap;font-size:15px}
+nav.tabs button:hover{background:var(--paper);color:var(--ink)}
+nav.tabs button.on{background:var(--ink);color:var(--bg)}
+main{padding:28px 0 80px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 8px}
+h4{margin:18px 0 6px;font-size:16px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.btn{border:1px solid var(--line);background:var(--paper);padding:10px 16px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.sm{padding:6px 11px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.stat{padding:16px 18px}
+.stat .n{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:14px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-bottom:18px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.hero .card{padding:26px}
+.ring{width:132px;height:132px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--accent-2);color:var(--accent)}
+.pill.gold{background:var(--gold-2);color:var(--gold)}
+.pill.bad{background:var(--bad-2);color:var(--bad)}
+.pill.ok{background:var(--ok-2);color:var(--ok)}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .4s}
+.topic{display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:transform .12s,border-color .12s;text-align:left;width:100%}
+.topic:hover{border-color:var(--accent);transform:translateY(-1px)}
+.topic .ic{width:40px;height:40px;flex:none;border-radius:10px;background:var(--accent-2);display:grid;place-items:center;font-size:19px;color:var(--accent)}
+.topic .t{font-weight:600;line-height:1.3;margin-bottom:6px}
+.topic .m{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-top:8px}
+.grp{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px;font-weight:600}
+.theory{max-width:820px}
+.theory p,.theory li{margin:8px 0}
+.theory table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+.theory th,.theory td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.theory th{background:var(--accent-2);font-weight:600}
+.note{background:var(--gold-2);border-left:3px solid var(--gold);padding:10px 14px;border-radius:8px;margin:12px 0}
+.formula{font-family:var(--mono);background:var(--accent-2);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:15px;overflow-x:auto}
+.back{display:block;border:0;background:none;color:var(--muted);padding:0;margin-bottom:14px}
+.back:hover{color:var(--ink)}
+/* quiz */
+.q-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--muted);font-size:14px}
+.q-text{font-size:19px;font-weight:600;margin:0 0 16px;white-space:pre-wrap;line-height:1.45}
+.q-text.code{font-family:var(--mono);font-size:16px;font-weight:500;background:var(--bg);padding:14px;border-radius:10px;border:1px solid var(--line)}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--paper);padding:12px 14px;border-radius:11px;font-size:16px;transition:border-color .1s,background .1s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;background:var(--bg);display:grid;place-items:center;font:600 13px var(--mono)}
+.opt.sel{border-color:var(--accent);background:var(--accent-2)}
+.opt.ok{border-color:var(--ok);background:var(--ok-2)}
+.opt.bad{border-color:var(--bad);background:var(--bad-2)}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.expl b.ok{color:var(--ok)} .expl b.bad{color:var(--bad)}
+input.ans,select.ans{font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-width:200px}
+input.ans:focus,select.ans:focus{outline:none;border-color:var(--accent)}
+/* flash */
+.flash{perspective:1200px;height:260px;cursor:pointer;margin:0 auto;max-width:620px}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .f,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;padding:26px;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+.flash .f{background:var(--paper);font-size:22px;font-weight:600}
+.flash .b{background:var(--accent);color:#fff;transform:rotateY(180deg);font-size:19px}
+.boxes{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.boxes span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--muted)}
+.boxes span.on{background:var(--gold);color:#fff}
+/* exam */
+.timer{font:700 18px var(--mono);padding:6px 12px;border-radius:9px;background:var(--ink);color:var(--bg)}
+.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:14px}
+.navq button{border:1px solid var(--line);background:var(--paper);border-radius:8px;height:36px;font:600 13px var(--mono)}
+.navq button.done{background:var(--accent-2);border-color:var(--accent);color:var(--accent)}
+.navq button.cur{outline:2px solid var(--ink)}
+.navq button.ok{background:var(--ok-2);border-color:var(--ok);color:var(--ok)}
+.navq button.bad{background:var(--bad-2);border-color:var(--bad);color:var(--bad)}
+.navq button.half{background:var(--gold-2);border-color:var(--gold);color:var(--gold)}
+.big{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);padding:6px 11px;border-radius:99px;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.muted{color:var(--muted)}
+.list-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list-item:first-child{border-top:0}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="brand"><div class="logo">50</div><span>ЕНТ · Информатика</span></div>
+  <nav class="tabs" id="tabs"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap">Дайындық материалдары негізінде жасалды · Прогресс осы браузерде сақталады</footer>
+
+<script>
+// ===================== ДЕРЕКТЕР =====================
+const TOPICS = [
+{id:'info',  ico:'ℹ', title:'Ақпарат және оның қасиеттері', group:'Теория',
+theory:`
+<p><b>Ақпарат</b> (лат. <i>informatio</i> – түсіндіру, мазмұндау) – қоршаған ортадағы нысандар мен құбылыстар, олардың қасиеттері мен жағдайы туралы хабар. Ақпараттың ерекше белгісі – <b>дуалдылығы</b>: деректер объективті, ал оларды түсіндіру әдісі субъективті болуы мүмкін.</p>
+<div class="note">Баспалар бойынша қасиеттер саны әртүрлі: <b>Атамұра – 4</b> (өзектілік, анықтылық, нақтылық, құндылық); <b>Алматыкітап – 6</b> (сенімділік, толықтық, өзектілік, құндылық, объективтілік, түсініктілік); <b>АрманПВ – 8</b> (өзектілік, нақтылық, дәлдік, қолжетімдік, объективтілік, толықтық, құндылық, анықтылық).</div>
+<table><tr><th>Қасиет</th><th>Мәні</th><th>Мысал</th></tr>
+<tr><td>Өзектілігі</td><td>Ақпараттың уақыт ағымына сәйкестігі</td><td>Осы аптаның телебағдарламасы келесі аптада өзекті емес</td></tr>
+<tr><td>Дәлдігі</td><td>Нақты нысанға сәйкестік дәрежесі</td><td>«2·25 = 50»</td></tr>
+<tr><td>Нақтылығы</td><td>Істің ақиқат жағдайын бейнелейді</td><td>«Тәулікте 24 сағат бар» – нақты; «Марста тіршілік бар» – нақты емес</td></tr>
+<tr><td>Құндылығы</td><td>Мәселені шешіп, мақсатқа жетуге көмектеседі</td><td>«Бүгін жаңбыр жауады, қолшатыр ал»</td></tr>
+<tr><td>Толықтығы</td><td>Шешім қабылдауға жеткілікті</td><td>«Анамның туған күні – 4 маусым» (толық) / «жазда» (толық емес)</td></tr>
+<tr><td>Объективтілігі</td><td>Біреудің пікіріне тәуелсіз</td><td>«Сыртта +5°C» – объективті; «Сыртта салқын» – субъективті</td></tr>
+<tr><td>Анықтылығы (сенімділігі)</td><td>Нысанның шын жағдайын бұрмаламай көрсетеді</td><td>Дұрыс көрсететін термометр</td></tr>
+<tr><td>Қолжетімділігі</td><td>Ақпаратты алу мүмкіндігі</td><td>Ашық кітапхана қоры</td></tr>
+<tr><td>Түсініктілігі</td><td>Қабылдаушыға түсінікті тілде берілген</td><td>Қытай тіліндегі нұсқаулық қазақ оқырманына түсініксіз</td></tr></table>
+<p><b>Ақпаратпен жүргізілетін процестер:</b> жинау, сақтау, өңдеу, тасымалдау (беру), іздеу, қорғау.</p>
+<p><b>Ақпараттың берілу түрі бойынша:</b> мәтіндік, сандық, графикалық, дыбыстық, бейне. <b>Қабылдау тәсілі бойынша:</b> көру, есту, иіс, дәм, сипап-сезу.</p>`},
+
+{id:'measure', ico:'📏', title:'Ақпаратты өлшеу. Хартли формуласы', group:'Теория',
+theory:`
+<p><b>Бит</b> (binary digit) – ақпаратты өлшеудің ең кіші бірлігі (0 немесе 1). <b>Байт</b> – ақпаратты өңдеу мен берудің ең кіші бірлігі: <b>1 байт = 8 бит</b>. Әдетте 1 символ = 1 байт (мысалы, «JUZ40» = 5 байт).</p>
+<table><tr><th>Бірлік</th><th>Мәні</th></tr>
+<tr><td>1 Кбайт</td><td>2<sup>10</sup> байт = 1024 байт</td></tr>
+<tr><td>1 Мбайт</td><td>2<sup>20</sup> байт = 1024 Кбайт</td></tr>
+<tr><td>1 Гбайт</td><td>2<sup>30</sup> байт = 1024 Мбайт</td></tr>
+<tr><td>1 Тбайт</td><td>2<sup>40</sup> байт = 1024 Гбайт</td></tr>
+<tr><td>1 Пбайт → Эбайт → Збайт → Йбайт</td><td>2<sup>50</sup> → 2<sup>60</sup> → 2<sup>70</sup> → 2<sup>80</sup> байт</td></tr></table>
+<div class="note">Үлкен бірліктен кішіге – <b>көбейтеміз</b>, кішіден үлкенге – <b>бөлеміз</b>. 1 Кбайт = 2<sup>13</sup> бит, 1 Мбайт = 2<sup>23</sup> бит.</div>
+<h4>Формулалар</h4>
+<div class="formula">N = 2<sup>i</sup> &nbsp;&nbsp;(Хартли формуласы)</div>
+<p>N – алфавиттің қуаттылығы (символдар саны), i – бір символдың ақпараттық салмағы (бит).</p>
+<div class="formula">I = K · i</div>
+<p>I – хабардың ақпараттық көлемі, K – мәтіндегі символдар саны. <i>Кей кітаптарда i орнына X, I орнына V жазылады.</i></p>
+<h4>Мысал</h4>
+<p>Алфавит 64 символдан тұрады, мәтінде 100 символ. 64 = 2<sup>6</sup> ⇒ i = 6 бит. I = 100 · 6 = 600 бит = 75 байт.</p>
+<div class="note">Егер N 2-нің дәрежесі болмаса, i-ді <b>жоғары қарай</b> дөңгелектейміз: N = 33 ⇒ i = 6 (себебі 2<sup>5</sup>=32 &lt; 33 ≤ 64).</div>
+<p><b>Бод</b> – ақпарат тасымалдау жылдамдығының бірлігі: 1 бод = 1 бит/с. Уақыт: t = I / v.</p>
+<p><b>Тасымалдаушылар:</b> CD – 700 Мб, DVD – 4,7 Гб, флеш-жад – 1–64 Гб және одан жоғары, сыртқы қатқыл диск – 500 Гб және одан жоғары.</p>
+<p>Ақпаратты өлшеудің екі әдісі: <b>алфавиттік</b> (символдар санына қарай) және <b>ықтималдық (мазмұндық)</b> әдіс.</p>`},
+
+{id:'code', ico:'🔤', title:'Кодтау: ASCII, Unicode, графика', group:'Теория',
+theory:`
+<p><b>Кодтау</b> – ақпаратты өңдеу, сақтау, тасымалдауға ыңғайлы болу үшін белгілі бір алфавит арқылы өзгертіп ұсыну. Кері процесс – <b>декодтау</b>. Символдар кодтарының жиынтығы – <b>кодтау кестесі</b>.</p>
+<h4>ASCII</h4>
+<ul><li>American Standard Code for Information Interchange.</li>
+<li>Алғашында <b>7 бит</b> – 128 символ (0–127), кейін <b>8 бит</b> – 256 символ.</li>
+<li>0–127 – <b>стандартты бөлік</b> (латын әріптері, цифрлар, тыныс белгілері, басқару символдары); 128–255 – <b>баламалы (ұлттық) бөлік</b>.</li>
+<li>0–31 (0–1F) – басқару (терілмейтін) символдары; 32 – бос орын.</li>
+<li>Есте сақта: <b>'0' = 48, 'A' = 65, 'a' = 97</b>. Кіші әріп үлкенінен 32-ге артық.</li></ul>
+<h4>Басқа кестелер</h4>
+<p>KOI8 (ең алғашқы орыс кодтауы, 70-жж.), CP866 (MS-DOS), Windows-1251 (ANSI), Mac, ISO 8859-5. <b>KZ-1048</b> – 2002 жылы қабылданған қазақ тілінің ресми кодтау стандарты (Windows-1251-пен үйлесімді).</p>
+<h4>Unicode</h4>
+<ul><li>Әлемнің барлық дерлік жазба тілдерін қамтиды; 1991 жылы Юникод консорциумы ұсынды.</li>
+<li>Бастапқыда 16 бит (2 байт) ⇒ 2<sup>16</sup> = <b>65 536</b> символ.</li>
+<li>Түрлері: <b>UTF-8</b> (1–4 байт, Интернетте), <b>UTF-16</b> (Windows), <b>UTF-32</b> (тұрақты 4 байт).</li>
+<li>Алғашқы 128 символы ASCII-мен бірдей.</li></ul>
+<h4>Графиканы кодтау</h4>
+<p><b>Растрлық</b> графика – бейне нүктелерден (пиксельдерден) тұрады; үлкейткенде сапасы нашарлайды (BMP, JPEG, GIF, PNG). <b>Векторлық</b> графика – қарапайым фигуралардан (сызық, шеңбер) тұрады, масштабтағанда сапа жоғалмайды (SVG, CDR, AI, SWF).</p>
+<div class="formula">K = 2<sup>i</sup> &nbsp;&nbsp;&nbsp; V = x · y · i</div>
+<p>K – түстер саны (палитра), i – бір пиксельдің түс тереңдігі (бит), x·y – пиксельдер саны (рұқсаттылық). Мысалы, 256 түс ⇒ i = 8 бит.</p>
+<p><b>Пиксель</b> – экрандағы ең кіші бейне элементі. <b>RGB</b> – экран үшін (қызыл, жасыл, көк), <b>CMYK</b> – баспа үшін.</p>`},
+
+{id:'num', ico:'🔢', title:'Санау жүйелері', group:'Теория',
+theory:`
+<p><b>Санау жүйесі</b> – сандарды жазу тәсілі мен оларға амал қолдану ережелері.</p>
+<ul><li><b>Позициялық</b> – цифрдың мәні оның орнына (разрядына) тәуелді: екілік, сегіздік, ондық, оналтылық.</li>
+<li><b>Позициялық емес</b> – цифрдың мәні орнына тәуелді емес (рим жүйесі: XXXVI = 36). Кемшілігі: үлкен сандарға жаңа таңбалар керек, бөлшек пен теріс санды жазу мүмкін емес.</li></ul>
+<table><tr><th>Жүйе</th><th>Негізі</th><th>Цифрлары</th></tr>
+<tr><td>Екілік</td><td>2</td><td>0, 1</td></tr><tr><td>Сегіздік</td><td>8</td><td>0–7</td></tr>
+<tr><td>Ондық</td><td>10</td><td>0–9</td></tr><tr><td>Оналтылық</td><td>16</td><td>0–9, A(10), B(11), C(12), D(13), E(14), F(15)</td></tr></table>
+<h4>Ондық жүйеге аудару</h4>
+<p>Әр цифрды негіздің разряд дәрежесіне көбейтіп, қосамыз:</p>
+<div class="formula">1101<sub>2</sub> = 1·2³ + 1·2² + 0·2¹ + 1·2⁰ = 13<sub>10</sub></div>
+<div class="formula">714<sub>8</sub> = 7·8² + 1·8 + 4 = 460<sub>10</sub> &nbsp;&nbsp; 3E5A<sub>16</sub> = 15962<sub>10</sub></div>
+<h4>Ондықтан басқа жүйеге</h4>
+<p>Санды негізге бөліндісі 0 болғанша бөлеміз, қалдықтарды <b>кері ретпен</b> жазамыз: 23<sub>10</sub> = 10111<sub>2</sub>, 315<sub>10</sub> = 13B<sub>16</sub>.</p>
+<h4>Жылдам тәсіл (триада, тетрада)</h4>
+<p>8 = 2³ ⇒ екілік санды оңнан солға қарай <b>3 разрядтан</b>, 16 = 2⁴ ⇒ <b>4 разрядтан</b> топтаймыз: 101 110<sub>2</sub> = 56<sub>8</sub>; 1011 1110<sub>2</sub> = BE<sub>16</sub>.</p>
+<h4>Бөлшек сандар</h4>
+<p>Бөлшек бөлігін негізге <b>көбейтеміз</b>, бүтін бөліктерін ретімен жазамыз: 0,625<sub>10</sub> = 0,101<sub>2</sub>. Кері: 1101,11<sub>2</sub> = 8+4+1+½+¼ = 13,75<sub>10</sub>; A,8<sub>16</sub> = 10,5<sub>10</sub>.</p>
+<h4>Екілік арифметика</h4>
+<p>0+0=0, 0+1=1, 1+1=10, 1+1+1=11. Көбейту: 1·1=1, қалғаны 0.</p>
+<div class="note">2-нің дәрежелерін жатқа біл: 2,4,8,16,32,64,128,256,512,1024,2048,4096. 2<sup>n</sup>−1 екілікте n бірліктен тұрады (255 = 11111111<sub>2</sub>).</div>`},
+
+{id:'logic', ico:'⊕', title:'Логика алгебрасы және логикалық сызбалар', group:'Теория',
+theory:`
+<p><b>Логика</b> (грек. logos – ақыл-ой) – дұрыс ойлаудың заңдары туралы ғылым. Логика алгебрасының негізін салушы – <b>Джордж Буль</b>. <b>Пікір</b> – ақиқат (1) немесе жалған (0) болатын пайымдау.</p>
+<table><tr><th>Амал</th><th>Аталуы</th><th>Белгісі</th><th>Ереже</th></tr>
+<tr><td>ЕМЕС</td><td>Инверсия (терістеу)</td><td>¬A, Ā, not</td><td>Мәнді керісінше өзгертеді</td></tr>
+<tr><td>ЖӘНЕ</td><td>Конъюнкция (логикалық көбейту)</td><td>A∧B, A&amp;B, A·B</td><td>Екеуі де 1 болса ғана 1</td></tr>
+<tr><td>НЕМЕСЕ</td><td>Дизъюнкция (логикалық қосу)</td><td>A∨B, A+B</td><td>Ең болмаса біреуі 1 болса 1</td></tr>
+<tr><td>XOR</td><td>Қатаң дизъюнкция (айрықша немесе)</td><td>A⊕B</td><td>Мәндері әртүрлі болса 1</td></tr>
+<tr><td>Егер…онда</td><td>Импликация</td><td>A→B</td><td>Тек 1→0 болғанда 0</td></tr>
+<tr><td>Сонда тек сонда</td><td>Эквиваленттілік</td><td>A↔B, A≡B</td><td>Мәндері бірдей болса 1</td></tr></table>
+<table><tr><th>A</th><th>B</th><th>A∧B</th><th>A∨B</th><th>A⊕B</th><th>A→B</th><th>A↔B</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr></table>
+<h4>Амалдардың орындалу реті (приоритет)</h4>
+<div class="formula">1) жақша → 2) ЕМЕС → 3) ЖӘНЕ → 4) НЕМЕСЕ, XOR → 5) импликация → 6) эквиваленттілік</div>
+<h4>Ақиқаттық кестесі</h4>
+<p>n айнымалы болса, жолдар саны <b>2<sup>n</sup></b> (2 айнымалы – 4 жол, 3 айнымалы – 8 жол).</p>
+<h4>Негізгі заңдар</h4>
+<ul><li>Де Морган: ¬(A∧B) = ¬A∨¬B; ¬(A∨B) = ¬A∧¬B</li>
+<li>Қос терістеу: ¬¬A = A; A∨¬A = 1; A∧¬A = 0</li>
+<li>A→B = ¬A∨B; A∨A = A; A∧1 = A; A∨1 = 1; A∧0 = 0</li></ul>
+<h4>Логикалық элементтер (вентильдер)</h4>
+<p><b>Конъюнктор</b> (ЖӘНЕ, ГОСТ белгісі «&amp;»), <b>дизъюнктор</b> (НЕМЕСЕ, «1»), <b>инвертор</b> (ЕМЕС, шеңбер – терістеу белгісі). <b>ЖӘНЕ-ЕМЕС</b> (NAND) = ¬(x·y), <b>НЕМЕСЕ-ЕМЕС</b> (NOR) = ¬(x+y). <b>Триггер</b> – 1 бит ақпаратты сақтайтын элемент. <b>Қосындылағыш (сумматор)</b> – екілік сандарды қосады. Стандарттар: ANSI (шетелдік) және ГОСТ (ТМД).</p>
+<p><b>Эйлер-Венн диаграммасы:</b> ЖӘНЕ – жиындардың қиылысуы, НЕМЕСЕ – бірігуі, ЕМЕС – толықтауыш.</p>`},
+
+{id:'hw', ico:'🖥', title:'Компьютер құрылғылары және жад', group:'Компьютер',
+theory:`
+<p><b>Негізгі конфигурация:</b> жүйелік блок, монитор, пернетақта, тінтуір. Жүйелік блоктың ішінде – процессор, жедел жад, аналық (жүйелік) тақша, қоректендіру блогы, қатқыл диск, порттар.</p>
+<p><b>Ашық архитектура</b> қағидасы – компьютерге жаңа құрылғыларды қосып, жаңартуға болады. Компьютер түрлері: үстел ДК, моноблок, ноутбук, нетбук, ультрабук, планшет.</p>
+<h4>Құрылғылар</h4>
+<ul><li><b>Енгізу:</b> пернетақта, тінтуір, сканер, микрофон, веб-камера, джойстик, сенсорлық экран.</li>
+<li><b>Шығару:</b> монитор, принтер, плоттер, колонка, құлаққап, проектор.</li>
+<li><b>Енгізу-шығару:</b> модем, сенсорлық экран, желілік карта.</li></ul>
+<p>Монитор өлшемі – диагоналімен, <b>дюйммен</b> (1″ ≈ 2,54 см). Сапасы – пиксельдер саны (рұқсаттылық), жаңарту жиілігі (Гц).</p>
+<h4>Жад түрлері</h4>
+<table><tr><th>Жад</th><th>Сипаттама</th></tr>
+<tr><td><b>ЖЕСҚ / RAM</b> (жедел жад)</td><td>Ағымдағы программалар мен деректерді уақытша сақтайды; ток өшкенде <b>өшеді</b></td></tr>
+<tr><td><b>ТЕСҚ / ROM</b> (тұрақты жад)</td><td>Тек оқу үшін; BIOS сақталады; ток өшкенде сақталады</td></tr>
+<tr><td><b>Кэш-жад</b></td><td>Процессор мен жедел жад арасындағы аса жылдам аралық жад (L1, L2, L3 деңгейлер); SRAM</td></tr>
+<tr><td><b>CMOS</b></td><td>Күн, уақыт, баптауларды сақтайды; батареядан қоректенеді</td></tr>
+<tr><td><b>Бейнежад (VRAM)</b></td><td>Экрандағы бейнені сақтайды</td></tr>
+<tr><td><b>Сыртқы жад</b></td><td>Ұзақ сақтау: HDD (магниттік), SSD, флеш, CD/DVD/Blu-ray (оптикалық)</td></tr></table>
+<p>Жад нөмірленген ұяшықтардан тұрады; ұяшық нөмірі – <b>адрес</b>. Жылдамдығы бойынша: регистр &gt; кэш &gt; ЖЕСҚ &gt; SSD &gt; HDD.</p>
+<h4>Процессор (CPU)</h4>
+<p>Ақпаратты өңдеп, барлық құрылғылардың жұмысын үйлестіретін микросхема. Құрамы: <b>басқару құрылғысы (БҚ)</b>, <b>арифметикалық-логикалық құрылғы (АЛҚ)</b>, регистрлер, кэш.</p>
+<ul><li><b>Тактілік жиілік</b> – секундтағы такт саны (МГц, ГГц). 1 МГц = 1 млн такт/с.</li>
+<li><b>Разрядтылық</b> – бір тактіде өңдейтін бит саны (8, 16, 32, 64).</li>
+<li><b>Адрестік кеңістік</b> = 2<sup>n</sup>, n – адрес шинасының разрядтылығы.</li>
+<li>Өнімділік ≈ разрядтылық × жиілік × бір тактідегі командалар саны.</li></ul>
+<p><b>BIOS</b> – аналық тақшадағы базалық енгізу-шығару жүйесі; <b>POST</b> – қосқанда құрылғыларды өзін-өзі тестілеу.</p>`},
+
+{id:'arch', ico:'🧩', title:'Компьютер архитектурасы. Фон Нейман', group:'Компьютер',
+theory:`
+<p>1945 жылы венгр-америкалық математик <b>Джон фон Нейман</b> компьютер архитектурасын ұсынды: <b>АЛҚ, басқару құрылғысы, жад, енгізу-шығару құрылғылары</b>.</p>
+<h4>Фон Нейман қағидалары</h4>
+<ol><li><b>Екілік кодтау</b> – барлық деректер мен командалар 0 мен 1 арқылы кодталады.</li>
+<li><b>Жадтың біртектілігі</b> – программа мен деректер бір жадта сақталады.</li>
+<li><b>Адрестілік</b> – жад нөмірленген ұяшықтардан тұрады, кез келген ұяшыққа адрес арқылы қол жеткізуге болады.</li>
+<li><b>Программалық басқару</b> – командалар тізбектей орындалады (арнайы командамен ретін өзгертуге болады).</li></ol>
+<h4>Шина (магистраль)</h4>
+<p>Құрылғылар арасында ақпарат тасымалдайтын өткізгіштер жиыны:</p>
+<ul><li><b>Деректер шинасы</b> – деректерді тасымалдайды;</li>
+<li><b>Адрес шинасы</b> – жад ұяшығының адресін береді (бір бағытты);</li>
+<li><b>Басқару шинасы</b> – басқару сигналдарын береді.</li></ul>
+<h4>Регистр</h4>
+<p>Процессор ішіндегі <b>машиналық сөзді</b> сақтайтын аса жылдам жад ұяшығы. Түрлері: командалар санауышы (келесі команда адресі), командалар регистрі, аккумулятор, жалауша регистрі.</p>
+<h4>Команданы орындау циклі</h4>
+<p>Жадтан команданы алу → декодтау → операндтарды алу → орындау (АЛҚ) → нәтижені жазу.</p>
+<p><b>АЛҚ</b> арифметикалық (+, −) және логикалық (AND, OR, NOT) амалдарды орындайды. <b>Басқару құрылғысы</b> командаларды кезекпен оқып, құрылғыларға сигнал береді.</p>
+<p><b>Гарвард архитектурасы</b> – фон Нейманнан айырмашылығы: команда мен деректер жеке жадта сақталады.</p>`},
+
+{id:'soft', ico:'💿', title:'Программалық жасақтама', group:'Компьютер',
+theory:`
+<p><b>Аппараттық жасақтама</b> (hardware) – физикалық құрылғылар. <b>Программалық жасақтама</b> (software) – компьютерді басқаратын программалар жиынтығы.</p>
+<table><tr><th>Түрі</th><th>Мысалдар</th></tr>
+<tr><td><b>Базалық</b></td><td>BIOS – аналық тақшаға кірістірілген</td></tr>
+<tr><td><b>Жүйелік</b></td><td>Операциялық жүйелер (Windows, Linux, macOS, Android, iOS), драйверлер, утилиттер</td></tr>
+<tr><td><b>Сервистік (утилиттер)</b></td><td>Антивирустар, архиваторлар (WinRAR, 7-Zip), дефрагментатор, диагностика программалары</td></tr>
+<tr><td><b>Қолданбалы</b></td><td>Мәтіндік редактор (Word), кестелік процессор (Excel), графикалық редактор, браузер, ойындар</td></tr>
+<tr><td><b>Программалау жүйелері (аспаптық)</b></td><td>Компиляторлар, интерпретаторлар, IDE (PyCharm, Visual Studio), отладчиктер</td></tr></table>
+<p><b>Операциялық жүйе</b> – жүйелік ПЖ-ның негізгі бөлігі: компьютер ресурстарын басқарады, пайдаланушы мен құрылғы арасында байланыс орнатады. <b>Драйвер</b> – құрылғыны басқаратын программа.</p>
+<p><b>Тарату тәсілі бойынша:</b> коммерциялық (ақылы), shareware (шартты тегін), freeware (тегін), ашық бастапқы кодты (open source, мысалы Linux).</p>
+<h4>ПЖ сапасының көрсеткіштері</h4>
+<p>Сенімділік, тиімділік, қолдануға ыңғайлылық, сүйемелдеу оңайлығы, тасымалдануы (мобильділік), функционалдылығы.</p>
+<p><b>DxDiag</b> – Windows-тағы DirectX диагностика құралы: процессор, жад, бейнекарта, дыбыс туралы мәлімет береді (Win+R → dxdiag).</p>`},
+
+{id:'pybase', ico:'🐍', title:'Python: негіздер, деректер типтері', group:'Python',
+theory:`
+<p><b>Программа</b> – компьютер түсінетін тілде жазылған командалар жиынтығы. <b>Транслятор</b> түрлері: <b>компилятор</b> (бүкіл программаны бірден машиналық кодқа аударады) және <b>интерпретатор</b> (жолма-жол аударып орындайды). Python – интерпретацияланатын жоғары деңгейлі тіл, авторы <b>Гвидо ван Россум</b> (Нидерланды, алғашқы нұсқасы 1991 ж.).</p>
+<ul><li>Идентификатор әріптен немесе <code>_</code> белгісінен басталады, цифрдан басталмайды; регистрді ажыратады (<code>komp1</code> ≠ <code>KOMP1</code>).</li>
+<li>Қызметтік сөздерді (for, if, def, class, while…) айнымалы атауы ретінде қолдануға болмайды.</li>
+<li>Блоктар <b>шегініспен</b> (4 бос орын) белгіленеді; begin…end, {} жоқ. Бір жолға бірнеше команда <code>;</code> арқылы.</li>
+<li>Түсініктеме: <code>#</code>.</li></ul>
+<h4>Амалдар</h4>
+<table><tr><th>Амал</th><th>Мәні</th><th>Мысал</th></tr>
+<tr><td><code>/</code></td><td>бөлу (нәтиже float)</td><td>7/2 = 3.5</td></tr>
+<tr><td><code>//</code></td><td>бүтін бөлігі</td><td>25//7 = 3; 15//20 = 0</td></tr>
+<tr><td><code>%</code></td><td>қалдық</td><td>25%7 = 4; 15%20 = 15</td></tr>
+<tr><td><code>**</code></td><td>дәреже</td><td>2**10 = 1024</td></tr></table>
+<p>Қысқартылған жазу: <code>x += 3</code> (x = x + 3), <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>.</p>
+<h4>Деректер типтері</h4>
+<p><code>int</code> – бүтін, <code>float</code> – нақты, <code>str</code> – жол, <code>bool</code> – True/False, <code>list</code> – тізім [ ], <code>tuple</code> – кортеж ( ) (өзгермейді), <code>dict</code> – сөздік {кілт: мән}, <code>set</code> – жиын. <code>type(x)</code> – типті анықтайды.</p>
+<h4>Енгізу-шығару</h4>
+<pre>a = input()          # әрқашан str қайтарады
+b = int(input())     # санға түрлендіру
+x, y = map(int, input().split())
+print(a, b, sep='-', end='!')</pre>
+<div class="note"><code>input()</code> арқылы «4» және «12» енгізіп, қоссақ – <b>412</b> (жолдар біріктіріледі); <code>int(input())</code> болса – 16.</div>
+<h4>Кітапханалар</h4>
+<p><code>import math</code>: sqrt, pi, ceil (жоғары дөңгелектеу), floor (төмен), factorial. Кіріктірілген: abs, round, min, max, sum, len. <code>from math import *</code> – барлық функцияларды импорттау.</p>
+<h4>Сөздіктер (dict)</h4>
+<pre>d = {'алма': 3, 'алмұрт': 5}
+d['банан'] = 2      # қосу
+d.keys(), d.values(), d.items(), d.get('алма')</pre>`},
+
+{id:'pyflow', ico:'🔁', title:'Python: тармақталу және циклдер', group:'Python',
+theory:`
+<p><b>Алгоритм түрлері:</b> сызықтық, тармақталған, циклдік. Алгоритм қасиеттері: <b>дискреттілік, түсініктілік, анықтылық, нәтижелілік, жалпылық (көпшілікке арналғандық)</b>.</p>
+<h4>Тармақталу</h4>
+<pre>if шарт:
+    ...
+elif басқа_шарт:     # каскадты тармақталу
+    ...
+else:
+    ...</pre>
+<p>Салыстыру: <code>== != &gt; &lt; &gt;= &lt;=</code>. Логикалық: <code>and</code>, <code>or</code>, <code>not</code>. Толық тармақталу – if…else, толық емес – тек if.</p>
+<h4>for циклі (параметрлі, қайталау саны белгілі)</h4>
+<table><tr><th>Жазылуы</th><th>Мәндер</th></tr>
+<tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr>
+<tr><td><code>range(2, 6)</code></td><td>2, 3, 4, 5</td></tr>
+<tr><td><code>range(1, 11, 2)</code></td><td>1, 3, 5, 7, 9</td></tr>
+<tr><td><code>range(10, 0, -3)</code></td><td>10, 7, 4, 1</td></tr></table>
+<div class="note"><code>range(a, b, c)</code> – соңғы мән b <b>кірмейді</b>. Элементтер саны: range(a, b) үшін b − a.</div>
+<h4>while циклі (шартты, қайталау саны белгісіз)</h4>
+<pre>s = 0; i = 1
+while i &lt;= 100:
+    s += i
+    i += 1
+print(s)    # 5050</pre>
+<p>Шарт цикл денесі орындалмай тұрып тексеріледі (алғышартты цикл). <code>while True:</code> – шексіз цикл.</p>
+<h4>Циклді басқару</h4>
+<ul><li><code>break</code> – циклді толық тоқтатады;</li>
+<li><code>continue</code> – ағымдағы итерацияны тастап, келесісіне өтеді;</li>
+<li><code>pass</code> – бос оператор;</li>
+<li><code>else</code> циклде – цикл break-сіз аяқталса орындалады.</li></ul>
+<p><b>Итерация</b> – цикл денесінің бір рет орындалуы. <b>Кірістірілген цикл</b> – цикл ішіндегі цикл (сыртқы n рет, ішкі m рет ⇒ дене n·m рет).</p>
+<h4>Трассировка және қателер</h4>
+<p><b>Трассировка</b> – программаны қадамдап орындап, айнымалылар мәнін кестеге жазу. Қате түрлері: <b>синтаксистік</b> (жазу ережесі бұзылған), <b>орындалу уақытындағы</b> (run-time: нөлге бөлу, файл жоқ), <b>алгоритмдік (логикалық)</b> – программа жұмыс істейді, бірақ нәтиже қате. Bug – қате, debugger – түзетуші.</p>`},
+
+{id:'pydata', ico:'📚', title:'Python: жолдар, тізімдер, массивтер', group:'Python',
+theory:`
+<h4>Жолдар (str)</h4>
+<p>Жол – символдар тізбегі, <b>өзгермейді</b> (s[0]='x' – қате). Индекс 0-ден басталады; <code>s[-1]</code> – соңғы символ.</p>
+<pre>s = 'Python'
+s[0:5:2]  → 'Pto'     s[2:]  → 'thon'
+s[:3]     → 'Pyt'     s[::-1] → 'nohtyP'
+len(s)    → 6</pre>
+<table><tr><th>Әдіс</th><th>Қызметі</th></tr>
+<tr><td>upper(), lower()</td><td>бас / кіші әріпке</td></tr>
+<tr><td>find(x)</td><td>бірінші кездескен индекс, жоқ болса −1</td></tr>
+<tr><td>index(x)</td><td>индекс, жоқ болса қате</td></tr>
+<tr><td>count(x)</td><td>кездесу саны</td></tr>
+<tr><td>replace(a, b)</td><td>a-ны b-ға ауыстыру</td></tr>
+<tr><td>split(), join()</td><td>бөлу / біріктіру</td></tr>
+<tr><td>strip()</td><td>шеттегі бос орындарды алу</td></tr>
+<tr><td>isdigit(), isalpha(), islower(), isupper()</td><td>тексеру (True/False)</td></tr></table>
+<p><code>ord('A')</code> = 65 – символ коды, <code>chr(97)</code> = 'a'. Жолдар ASCII кодымен салыстырылады: 'a' &gt; 'A', 'b' &gt; 'abc'. <code>'ab'*3</code> = 'ababab'.</p>
+<h4>Тізімдер (list)</h4>
+<p><b>Массив</b> – бір атпен біріктірілген бір типті элементтер жиыны. Python-да тізім – динамикалық, өзгермелі.</p>
+<table><tr><th>Әдіс</th><th>Қызметі</th></tr>
+<tr><td>append(x)</td><td>соңына қосу</td></tr><tr><td>insert(i, x)</td><td>i орнына қосу</td></tr>
+<tr><td>remove(x)</td><td>бірінші x-ті өшіру</td></tr><tr><td>pop(i)</td><td>i-ші элементті алып тастау (әдепкі – соңғы)</td></tr>
+<tr><td>sort(), reverse()</td><td>сұрыптау, кері айналдыру</td></tr><tr><td>index(x), count(x)</td><td>индекс, саны</td></tr>
+<tr><td>len, sum, min, max</td><td>ұзындық, қосынды, ең кіші, ең үлкен</td></tr></table>
+<pre>a = [int(x) for x in input().split()]   # генератор
+import random
+random.randint(1, 10)   # 1..10 (10 кіреді!)
+random.random()         # [0; 1)
+random.choice(a), random.shuffle(a)</pre>
+<h4>Екіөлшемді массив (матрица)</h4>
+<p><code>A[i][j]</code> – i-жол, j-баған. A[n][m] массивінде n·m элемент. n = m – квадраттық матрица.</p>
+<table><tr><th>Бөлік</th><th>Шарт</th></tr>
+<tr><td>Бас диагональ</td><td>i == j</td></tr><tr><td>Бас диагональдан жоғары / төмен</td><td>i &lt; j / i &gt; j</td></tr>
+<tr><td>Жанама диагональ</td><td>i + j == n − 1</td></tr><tr><td>Жанама диагональдан жоғары / төмен</td><td>i + j &lt; n − 1 / i + j &gt; n − 1</td></tr></table>
+<pre>A = [[0]*m for i in range(n)]   # n×m нөлдік матрица</pre>`},
+
+{id:'pyfunc', ico:'ƒ', title:'Python: функциялар, рекурсия, файлдар', group:'Python',
+theory:`
+<p><b>Ішкі программа</b> – негізгі программадан атымен шақырылатын бөлік: <b>процедура</b> (әрекет орындайды) және <b>функция</b> (мән қайтарады, <code>return</code>). Анықтау – <code>def</code>.</p>
+<pre>def audan(a, b):      # a, b – параметрлер
+    return a * b
+print(audan(3, 4))    # 3, 4 – аргументтер → 12</pre>
+<p><b>Параметр</b> – функцияны анықтағандағы айнымалы; <b>аргумент</b> – шақырғандағы нақты мән. <b>Локальды</b> айнымалы функция ішінде ғана, <b>глобалды</b> – бүкіл программада; <code>global s</code>.</p>
+<p><b>Лямбда-функция</b> – атаусыз қысқа функция: <code>f = lambda x: x**2</code>.</p>
+<h4>Рекурсия</h4>
+<p>Функцияның өзін-өзі шақыруы. Міндетті түрде <b>тоқтау шарты (база)</b> болуы керек, әйтпесе стек толып кетеді.</p>
+<pre>def fact(n):
+    if n == 0: return 1
+    return n * fact(n - 1)
+
+def fib(n):                 # 1 1 2 3 5 8 13 21
+    if n &lt;= 2: return 1
+    return fib(n-1) + fib(n-2)
+
+def gcd(a, b):              # Евклид алгоритмі
+    while b: a, b = b, a % b
+    return a</pre>
+<h4>Файлдар</h4>
+<table><tr><th>Режим</th><th>Мәні</th></tr>
+<tr><td>'r'</td><td>оқу (әдепкі); файл болмаса – қате</td></tr>
+<tr><td>'w'</td><td>жазу; бар файлдың мазмұны өшіріледі, жоқ болса құрылады</td></tr>
+<tr><td>'a'</td><td>соңына қосып жазу</td></tr>
+<tr><td>'b' / 't'</td><td>екілік / мәтіндік режим</td></tr><tr><td>'+'</td><td>оқу және жазу</td></tr></table>
+<pre>f = open('input.txt', 'r')
+n = int(f.readline())   # бір жол
+data = f.read()         # бүкіл файл
+lines = f.readlines()   # жолдар тізімі
+f.close()
+with open('out.txt', 'w') as g:   # автоматты жабылады
+    g.write('Сәлем\n')</pre>
+<p>Файлмен жұмыс реті: ашу → оқу/жазу → жабу. <code>tell()</code> – ағымдағы позиция, <code>seek(n)</code> – позицияға өту.</p>`},
+
+{id:'algo', ico:'🔀', title:'Алгоритмдер: сұрыптау және графтар', group:'Python',
+theory:`
+<h4>Сұрыптау</h4>
+<p>Массив элементтерін өсу немесе кему ретімен орналастыру. Ішкі (жедел жадта) және сыртқы (файлдарда) сұрыптау.</p>
+<table><tr><th>Әдіс</th><th>Жұмыс принципі</th><th>Күрделілігі</th></tr>
+<tr><td><b>Көпіршік</b> (Bubble)</td><td>Көрші жұптарды салыстырып, ауыстырады; үлкені «қалқып» соңына шығады</td><td>O(n²)</td></tr>
+<tr><td><b>Таңдау</b> (Selection)</td><td>Ең кіші элементті тауып, сұрыпталмаған бөліктің басымен ауыстырады</td><td>O(n²)</td></tr>
+<tr><td><b>Кірістіру</b> (Insertion)</td><td>Келесі элементті сұрыпталған бөлікке тиісті орнына кірістіреді</td><td>O(n²)</td></tr>
+<tr><td><b>Жылдам</b> (Quick Sort, Хоар)</td><td>Тірек элемент таңдап, кішілерін солға, үлкендерін оңға бөледі; рекурсия</td><td>O(n·log n)</td></tr>
+<tr><td><b>Біріктіру</b> (Merge)</td><td>Екіге бөліп, сұрыптап, біріктіреді</td><td>O(n·log n)</td></tr></table>
+<p>Python-да: <code>a.sort()</code> – тізімнің өзін өзгертеді; <code>sorted(a)</code> – жаңа тізім қайтарады; <code>reverse=True</code> – кему бойынша.</p>
+<p><b>Іздеу:</b> сызықтық (рет-ретімен, O(n)) және <b>екілік</b> (тек сұрыпталған массивте, ортасын тексереді, O(log n)).</p>
+<h4>Графтар</h4>
+<p><b>Граф</b> – төбелер (түйіндер) және оларды қосатын қабырғалар жиыны.</p>
+<ul><li><b>Бағытталмаған</b> граф – қабырға; <b>бағытталған</b> граф – доға (бағыты бар).</li>
+<li><b>Аралас</b> граф – екеуі де бар. <b>Салмақты</b> граф – қабырғаларда сандар (ара қашықтық, баға).</li>
+<li><b>Ілмек</b> – төбені өзімен қосатын қабырға. <b>Еселі</b> қабырғалар – бір жұпты қосатын бірнеше қабырға; олар бар граф – <b>мультиграф</b>. <b>Қарапайым</b> граф – ілмексіз, еселі қабырғасыз.</li>
+<li><b>Төбенің дәрежесі</b> – одан шығатын қабырғалар саны. Барлық дәрежелер қосындысы = 2 × қабырғалар саны.</li>
+<li><b>Сыбайлас (көршілес)</b> төбелер – қабырғамен қосылған. <b>Ағаш</b> – циклсіз байланысты граф (n төбе, n−1 қабырға).</li></ul>
+<p>Графты беру: <b>сыбайластық матрицасы</b>, сыбайластық тізімі, қабырғалар тізімі.</p>
+<table><tr><th>Алгоритм</th><th>Мақсаты</th></tr>
+<tr><td>Енге қарай іздеу (BFS)</td><td>Деңгей бойынша, кезек (queue) арқылы</td></tr>
+<tr><td>Тереңге қарай іздеу (DFS)</td><td>Бір тармақ бойымен соңына дейін, стек/рекурсия</td></tr>
+<tr><td><b>Дейкстра</b></td><td>Бір төбеден барлық төбеге ең қысқа жол (теріс салмақсыз)</td></tr>
+<tr><td>Флойд-Уоршелл</td><td>Барлық жұптар арасындағы ең қысқа жол</td></tr>
+<tr><td><b>Прим, Крускал</b></td><td>Минималды қаңқалық (тірек) ағаш</td></tr></table>`},
+
+{id:'excel', ico:'📊', title:'MS Excel – кестелік процессор', group:'Офис',
+theory:`
+<p><b>MS Excel</b> – электрондық кестелермен жұмыс істейтін кестелік процессор (1985 ж., Excel 1.0). Файл – <b>кітап</b> (.xlsx), ол <b>парақтардан</b> тұрады. Excel 2007-ден бастап парақта <b>16 384 баған</b> (A…XFD) және <b>1 048 576 жол</b> (2003-те 256 баған, 65 536 жол).</p>
+<p><b>Ұяшық</b> – жол мен бағанның қиылысы, адресі: A1. <b>Ауқым (диапазон)</b>: A1:C5 (3 баған × 5 жол = 15 ұяшық).</p>
+<h4>Сілтемелер</h4>
+<table><tr><th>Түрі</th><th>Мысал</th><th>Көшіргенде</th></tr>
+<tr><td>Салыстырмалы</td><td>A1</td><td>Жол да, баған да өзгереді</td></tr>
+<tr><td>Абсолютті</td><td>$A$1</td><td>Өзгермейді</td></tr>
+<tr><td>Аралас</td><td>$A1 / A$1</td><td>$ қойылған бөлігі өзгермейді</td></tr></table>
+<div class="note">Абсолютті сілтемеге ауыстыру – <b>F4</b> пернесі. Формула <b>«=»</b> белгісінен басталады. C1 ұяшығындағы =A1+B1 формуласын C2-ге көшірсек → =A2+B2.</div>
+<h4>Деректер типтері</h4><p>Сан, мәтін, формула, күн/уақыт, пайыз, ақшалай, логикалық. Мәтін әдепкіде солға, сан оңға тураланады.</p>
+<h4>Операторлар</h4>
+<p>Арифметикалық: + − * / <b>^</b> (дәреже) %. Салыстыру: = &gt; &lt; &gt;= &lt;= <b>&lt;&gt;</b> (тең емес). Анықтамалық: <b>:</b> (ауқым), <b>;</b> (біріктіру), бос орын (қиылысу). Мәтінді біріктіру: &amp;.</p>
+<h4>Функциялар</h4>
+<table><tr><th>Функция</th><th>Қызметі</th></tr>
+<tr><td>СУММ (SUM)</td><td>қосынды</td></tr><tr><td>СРЗНАЧ (AVERAGE)</td><td>орташа мән</td></tr>
+<tr><td>МАКС / МИН</td><td>ең үлкен / ең кіші</td></tr><tr><td>СЧЁТ (COUNT)</td><td>сандары бар ұяшықтар саны</td></tr>
+<tr><td>СЧЁТЕСЛИ / СУММЕСЛИ</td><td>шарт бойынша санау / қосу</td></tr>
+<tr><td>ЕСЛИ (IF)</td><td>=ЕСЛИ(шарт; ақиқат_мән; жалған_мән)</td></tr>
+<tr><td>И (AND), ИЛИ (OR), НЕ (NOT)</td><td>логикалық</td></tr>
+<tr><td>КОРЕНЬ, СТЕПЕНЬ, ABS, ОСТАТ, ЦЕЛОЕ, ОКРУГЛ</td><td>түбір, дәреже, модуль, қалдық, бүтін, дөңгелектеу</td></tr>
+<tr><td>ДЛСТР, ПСТР, СТРОЧН, ЗАМЕНИТЬ</td><td>мәтін ұзындығы, қиып алу, кіші әріп, ауыстыру</td></tr>
+<tr><td>СЕГОДНЯ, ТДАТА</td><td>бүгінгі күн, күн мен уақыт</td></tr>
+<tr><td>ПРЕДСКАЗ</td><td>болжау</td></tr></table>
+<h4>Қате түрлері</h4>
+<table><tr><th>Қате</th><th>Себебі</th></tr>
+<tr><td>#ДЕЛ/0!</td><td>нөлге бөлу</td></tr><tr><td>#ЗНАЧ!</td><td>қате аргумент немесе оператор (мәтінмен есептеу)</td></tr>
+<tr><td>#ИМЯ?</td><td>функция немесе атау танылмады</td></tr><tr><td>#Н/Д</td><td>мән жоқ</td></tr>
+<tr><td>#ПУСТО!</td><td>қиылыспайтын ауқымдар</td></tr><tr><td>#ССЫЛКА!</td><td>қате сілтеме (ұяшық жойылған)</td></tr>
+<tr><td>#ЧИСЛО!</td><td>сан мәні қате (теріс санның түбірі)</td></tr><tr><td>#####</td><td>баған ені жетпейді</td></tr></table>
+<p><b>Шартты форматтау</b> – мәнге байланысты ұяшықты бояу (гистограммалар, түсті шәкілдер, таңбалар жиыны). <b>Диаграмма</b> түрлері: гистограмма, график, дөңгелек, нүктелік, аудандық. <b>Тренд сызықтары</b> (6 түрі): сызықтық, логарифмдік, полиномдық, дәрежелік, экспоненциалдық, сызықтық сүзгілеу. <b>R²</b> – сенімділік коэффициенті, 1-ге жақын болса болжау дәл.</p>`},
+
+{id:'web', ico:'🌐', title:'Web: HTML, CSS, JavaScript, PHP', group:'Web және ДҚ',
+theory:`
+<p><b>HTML</b> (HyperText Markup Language) – гипермәтіндік белгілеу тілі. Құжат кеңейтілімі .htm/.html. Тег – бұрыштық жақшадағы команда; регистрді ажыратпайды. <b>Жұп</b> тегтер (&lt;p&gt;…&lt;/p&gt;) және <b>жұпсыз</b> тегтер (&lt;br&gt;, &lt;hr&gt;, &lt;img&gt;, &lt;input&gt;).</p>
+<pre>&lt;html&gt;
+ &lt;head&gt;&lt;title&gt;Тақырып&lt;/title&gt;&lt;/head&gt;
+ &lt;body bgcolor="#FFFFFF"&gt; ... &lt;/body&gt;
+&lt;/html&gt;</pre>
+<table><tr><th>Тег</th><th>Қызметі</th></tr>
+<tr><td>&lt;h1&gt;…&lt;h6&gt;</td><td>тақырыптар (h1 – ең үлкен)</td></tr>
+<tr><td>&lt;p align="center"&gt;</td><td>абзац, туралау (left/right/center/justify)</td></tr>
+<tr><td>&lt;br&gt;, &lt;hr&gt;</td><td>жаңа жол, көлденең сызық</td></tr>
+<tr><td>&lt;b&gt;, &lt;i&gt;, &lt;u&gt;, &lt;s&gt;</td><td>жуан, көлбеу, асты сызылған, сызылған</td></tr>
+<tr><td>&lt;sup&gt;, &lt;sub&gt;</td><td>жоғарғы / төменгі индекс</td></tr>
+<tr><td>&lt;font size color face&gt;</td><td>қаріп өлшемі (1–7), түсі, түрі</td></tr>
+<tr><td>&lt;a href="url"&gt;</td><td>гиперсілтеме</td></tr>
+<tr><td>&lt;img src alt width height&gt;</td><td>сурет (src – міндетті)</td></tr>
+<tr><td>&lt;ol&gt;, &lt;ul&gt;, &lt;li&gt;</td><td>нөмірленген, маркерленген тізім, элемент</td></tr>
+<tr><td>&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;th&gt;</td><td>кесте, жол, ұяшық, тақырып ұяшығы; colspan, rowspan, border</td></tr>
+<tr><td>&lt;form&gt;, &lt;input type&gt;, &lt;textarea&gt;, &lt;select&gt;</td><td>форма элементтері (text, password, radio, checkbox, submit)</td></tr>
+<tr><td>&lt;marquee&gt;</td><td>сырғымалы жол</td></tr>
+<tr><td>&lt;audio&gt;, &lt;video&gt;, &lt;embed&gt;, &lt;bgsound&gt;</td><td>дыбыс, бейне, мультимедиа, дыбыстық фон</td></tr>
+<tr><td>&lt;frameset&gt;, &lt;frame&gt;, &lt;iframe&gt;</td><td>фреймдер</td></tr></table>
+<p>Түстер: атауымен (red) немесе #RRGGBB: #FF0000 – қызыл, #00FF00 – жасыл (lime), #0000FF – көк, #000000 – қара, #FFFFFF – ақ. Арнайы символдар: &amp;nbsp; (бос орын), &amp;lt; (&lt;), &amp;gt; (&gt;), &amp;copy; (©). Сурет форматтары: JPEG (фото), GIF (анимация), PNG (мөлдір фон).</p>
+<h4>CSS (Cascading Style Sheets)</h4>
+<p>Web-беттің сыртқы көрінісін безендіретін тіл; терминді 1994 ж. <b>Хокон Виум Ли</b> енгізді. Ереже: <code>селектор { қасиет: мән; }</code>.</p>
+<ul><li>Қолдану түрлері: <b>кірістірілген (inline)</b> – style атрибуты; <b>ішкі</b> – &lt;style&gt; тегі; <b>сыртқы</b> – .css файлы, &lt;link rel="stylesheet" href="…"&gt;.</li>
+<li>Селекторлар: тег (p), класс (<b>.</b>name), идентификатор (<b>#</b>name), * (барлығы).</li>
+<li>Қасиеттер: color, background-color, font-size, font-family, font-weight, text-align, border (solid, dashed, dotted, double), margin (сыртқы шегініс), padding (ішкі шегініс).</li></ul>
+<h4>JavaScript</h4>
+<p>Беттерді интерактивті ететін, браузерде (клиент жақта) орындалатын сценарий тілі; авторы <b>Брендан Айк</b> (Netscape, 1995). &lt;script&gt; тегінде жазылады. Оқиғалар: onload, onclick, ondblclick, onmouseover, onmouseout, onchange, onsubmit, onfocus, onblur, onkeydown. alert(), document.write(), prompt(), confirm().</p>
+<h4>PHP және MySQL</h4>
+<p><b>PHP</b> (Hypertext Preprocessor) – <b>серверде</b> орындалатын тіл; код &lt;?php … ?&gt; ішінде, айнымалылар <b>$</b> белгісімен, шығару – echo. <b>MySQL</b> – ДҚБЖ; <b>phpMyAdmin</b> – MySQL-ді браузер арқылы басқаратын web-интерфейс. <b>OpenServer</b> – локалды сервер жинағы (Apache, PHP, MySQL). mysqli_connect() – ДҚ-ға қосылу.</p>
+<p><b>Сайт құрылымы:</b> тақырыптама (header), навигация мәзірі, негізгі мазмұн, бүйір панель, төменгі колонтитул (footer). Сайт жоспарлау: мақсатты анықтау → ақпаратты анықтау → жинақтау → құрылым → дизайн.</p>`},
+
+{id:'db', ico:'🗄', title:'Деректер қоры, SQL, Access', group:'Web және ДҚ',
+theory:`
+<p><b>Деректер қоры (ДҚ, ДБ, МҚ)</b> – белгілі бір сала туралы ұйымдастырылған деректер жиынтығы. <b>ДҚБЖ</b> (деректер қорын басқару жүйесі) – ДҚ құруға және басқаруға арналған программа: MS Access, MySQL, Oracle, PostgreSQL, SQLite.</p>
+<h4>ДҚ модельдері</h4>
+<ul><li><b>Иерархиялық</b> – ағаш тәрізді (бір ата – көп ұрпақ);</li>
+<li><b>Желілік</b> – әр элемент көп элементпен байланыса алады;</li>
+<li><b>Реляциялық</b> – өзара байланысты кестелер жиыны; 1970 ж. <b>Эдгар Кодд</b> ұсынды (relation – қатынас).</li></ul>
+<table><tr><th>Ұғым</th><th>Мәні</th></tr>
+<tr><td>Жазба (жол, кортеж)</td><td>бір нысан туралы деректер</td></tr>
+<tr><td>Өріс (баған, атрибут)</td><td>нысанның бір қасиеті; бір типті деректер</td></tr>
+<tr><td><b>Бастапқы (негізгі) кілт</b></td><td>әр жазбаны бірмәнді анықтайтын өріс; қайталанбайды</td></tr>
+<tr><td>Сыртқы кілт</td><td>басқа кестенің бастапқы кілтіне сілтейтін өріс</td></tr></table>
+<p><b>Байланыс түрлері:</b> бірге-бір (1:1), бірге-көп (1:∞), көпке-көп (∞:∞).</p>
+<p><b>Деректер типтері:</b> мәтіндік (VARCHAR, TEXT), сандық (INT, FLOAT), күн/уақыт (DATE), логикалық, ақшалай, санауыш (AUTO_INCREMENT).</p>
+<h4>MS Access – 7 нысан</h4>
+<p><b>Кесте</b> (деректерді сақтайды – негізгі нысан), <b>сұраныс</b> (шарт бойынша іріктейді), <b>форма</b> (ыңғайлы енгізу/қарау), <b>есеп</b> (басып шығару), <b>макрос</b> (әрекеттерді автоматтандыру), <b>модуль</b> (VBA программалары), <b>беттер</b>. Файл – .accdb (бұрын .mdb).</p>
+<h4>SQL (Structured Query Language)</h4>
+<table><tr><th>Команда</th><th>Қызметі</th></tr>
+<tr><td>CREATE DATABASE / TABLE</td><td>ДҚ / кесте құру</td></tr>
+<tr><td>SELECT … FROM … WHERE …</td><td>деректерді таңдау</td></tr>
+<tr><td>ORDER BY … ASC / DESC</td><td>өсу / кему бойынша сұрыптау</td></tr>
+<tr><td>INSERT INTO … VALUES (…)</td><td>жазба қосу</td></tr>
+<tr><td>UPDATE … SET … WHERE …</td><td>жазбаны өзгерту</td></tr>
+<tr><td>DELETE FROM … WHERE …</td><td>жазбаны жою</td></tr>
+<tr><td>DROP TABLE</td><td>кестені толық жою</td></tr>
+<tr><td>ALTER TABLE</td><td>кесте құрылымын өзгерту</td></tr>
+<tr><td>GROUP BY, COUNT, SUM, AVG, MIN, MAX</td><td>топтау, агрегат функциялар</td></tr></table>
+<pre>SELECT name, age FROM students
+WHERE age &gt;= 17 AND city = 'Алматы'
+ORDER BY name DESC;</pre>
+<p><code>*</code> – барлық өрістер; <code>LIKE 'А%'</code> – «А»-дан басталатын; <code>BETWEEN 10 AND 20</code>; <code>IN (…)</code>.</p>
+<p><b>Бұғаттау (lock)</b> – бір мезгілде өзгертуден қорғау: оқуды бұғаттау (read lock) және жазуды бұғаттау (write lock).</p>`},
+
+{id:'ai', ico:'🤖', title:'Жасанды интеллект, нейрондық желі, машиналық оқыту', group:'Заманауи технологиялар',
+theory:`
+<p><b>Жасанды интеллект (ЖИ, AI)</b> – компьютердің немесе роботтың адамға тән интеллектуалдық тапсырмаларды (оқу, пайымдау, өзін-өзі түзету) орындау қабілеті. Терминді 1956 ж. <b>Джон Маккарти</b> енгізді (Дартмут конференциясы). <b>Тьюринг тесті</b> (1950) – машинаның ойлай алатынын тексеру.</p>
+<p>ЖИ-дің екі негізгі міндеті: <b>білімді модельдеу</b> және <b>пайымдауды модельдеу</b>. Қолдану салалары: медицина (диагноз), көлік (өзі жүретін автокөлік), білім беру, бейне мен сөзді тану, аударма, робототехника, қаржы.</p>
+<h4>Нейрондық желі</h4>
+<p>Адамның жүйке жүйесінің жұмысын модельдейтін ЖИ бағыты. Биологиялық нейрон: <b>дендриттер</b> (сигнал қабылдайды), <b>аксон</b> (сигнал береді), <b>синапс</b> (қосылыс нүктесі).</p>
+<p>Жасанды нейрон моделін 1943 ж. <b>Уоррен Мак-Каллок</b> пен <b>Уолтер Питтс</b> ұсынды. <b>Перцептронды</b> 1957 ж. <b>Фрэнк Розенблатт</b> жасады.</p>
+<div class="formula">S = x₁·w₁ + x₂·w₂ + … + xₙ·wₙ ;&nbsp; y = 1, егер S ≥ шек (θ), әйтпесе 0</div>
+<p>x – кірістер, w – <b>салмақтар</b> (байланыс күші), S – өлшенген қосынды, <b>активация функциясы</b> шығысты анықтайды (сатылы функция – 0 немесе 1).</p>
+<p>Жіктелуі: <b>қабат саны</b> бойынша (бірқабатты, көпқабатты – кіріс, жасырын, шығыс қабаттар); <b>байланыс түрі</b> бойынша (тура таралатын, кері байланысты/рекуррентті); <b>оқыту</b> бойынша (мұғаліммен, мұғалімсіз); <b>міндеті</b> бойынша (болжау, жіктеу, ассоциативтік – бейнені тану).</p>
+<h4>Машиналық оқыту</h4>
+<p>Жүйе көп мысалдарды өңдеп, заңдылықтарды анықтайды және жаңа деректер туралы болжам жасайды.</p>
+<ul><li><b>Мұғаліммен оқыту</b> (supervised) – дұрыс жауабы белгілі деректермен (жіктеу, регрессия);</li>
+<li><b>Мұғалімсіз оқыту</b> (unsupervised) – жауапсыз деректерден топтар табу (кластерлеу);</li>
+<li><b>Күшейтілген оқыту</b> (reinforcement) – «марапат/жаза» арқылы үйрену (ойындар, роботтар).</li></ul>
+<p>Деректер жиыны: <b>оқыту</b> таңдамасы және <b>тестілеу</b> таңдамасы. Алгоритмдер: шешім ағашы, k-жақын көршілер, сызықтық регрессия, нейрондық желі.</p>`},
+
+{id:'tech', ico:'🥽', title:'VR/AR, виртуалды машина, мобильді құрылғылар', group:'Заманауи технологиялар',
+theory:`
+<h4>Виртуалды және кеңейтілген шынайылық</h4>
+<p><b>VR (Virtual Reality)</b> – адамның сезімдеріне әсер етіп, толық жасанды әлемге «енгізетін» технология (авиасимулятор, VR-ойындар). <b>AR (Augmented Reality)</b> – шынайы әлемнің үстіне виртуалды нысандарды қосады (Pokémon GO, Instagram маскалары, IKEA Place). <b>MR</b> – аралас шынайылық.</p>
+<ul><li>VR құрылғылары: шлем/көзілдірік (HMD – Oculus, HTC Vive), CAVE бөлмесі, сенсорлы қолғаптар, джойстиктер, костюмдер.</li>
+<li>AR құрылғылары: смартфон/планшет, ақылды көзілдірік (Google Glass, Microsoft HoloLens), проекциялар, интербелсенді стендтер.</li>
+<li>AR түрлері: маркерлі, маркерсіз (геолокация бойынша), проекциялық.</li>
+<li>Технология 3 компоненттен тұрады: <b>құрылғы, программалық жасақтама, контент</b>.</li></ul>
+<p><b>Тарихы:</b> Sensorama (Мортон Хейлиг, 1962), «Дамокл қылышы» – алғашқы шлем (Айвен Сазерленд, 1968), «VR» терминін 1980-жж. <b>Джарон Ланье</b> таратты, «AR» терминін 1990 ж. Том Коделл енгізді.</p>
+<p><b>Зияны:</b> көздің шаршауы, бас айналу (киберауру), психикаға әсер (шынайы өмірден алшақтау, тәуелділік). Пайдасы: білім беру, медицина, әскери жаттығу, туризм, сәулет.</p>
+<h4>Виртуалды машина</h4>
+<p>Негізгі компьютердің ресурстарын (процессор, жад, диск) пайдаланып, басқа компьютерді <b>эмуляциялайтын</b> программа – «компьютер ішіндегі компьютер». Негізгі ОЖ – <b>хост</b>, виртуалдағы – <b>қонақ (гость)</b> ОЖ.</p>
+<p><b>Гипервизор</b> – виртуалды машиналарды басқаратын программа: <b>1-тип</b> (тікелей құрылғыда: VMware ESXi, Microsoft Hyper-V, Xen) және <b>2-тип</b> (ОЖ үстінде: Oracle VirtualBox, VMware Workstation, Parallels).</p>
+<p>Пайдалану себептері: басқа ОЖ-ны тестілеу, күмәнді программаларды қауіпсіз тексеру, ескі программаларды іске қосу, оқыту, серверлерді біріктіру.</p>
+<h4>Мобильді құрылғылар</h4>
+<p>Смартфондар, планшеттер, электронды кітаптар (E-ink экран, 3–10 күн автономды), ноутбуктер. Компоненттер: процессор (SoC – чиптегі жүйе), жедел жад, тұрақты жад, дисплей, аккумулятор (Li-ion), камера, датчиктер (акселерометр, гироскоп, GPS), байланыс модульдері (Wi-Fi, Bluetooth, NFC, 4G/5G). Мобильді ОЖ: Android, iOS.</p>
+<p><b>Мур заңы</b> – интегралды схемадағы транзисторлар саны шамамен әр 2 жыл сайын екі есе артады (Гордон Мур, 1965). Даму заңдылықтары: технологиялар сабақтастығы, моральдық тозу, функциялардың интеграциясы.</p>`},
+
+{id:'biz', ico:'🚀', title:'IT Startup, блокчейн, crowdfunding, насихаттау', group:'Заманауи технологиялар',
+theory:`
+<h4>Startup</h4>
+<p><b>Startup</b> – операциялық қызметінің қысқа тарихы бар, жылдам өсуге бағытталған жас компания. Терминді американдық кәсіпкер <b>Стив Бланк</b> енгізген (материал бойынша). Пол Грэм (Y Combinator): «Startup = өсу».</p>
+<p>Белгілері: қарқынды өсу, масштабталатын бизнес-модель, инновация, тәуекел, шектеулі ресурс, географиялық шектеусіздік. Мысалдар: Facebook, Uber, Airbnb, Instagram, YouTube.</p>
+<p><b>Даму кезеңдері:</b> идея → прототип/MVP (минималды өміршең өнім) → іске қосу → өсу → масштабтау. Қаржыландыру: өз қаражаты, <b>бизнес-періштелер</b>, <b>венчурлік (тәуекелдік) қорлар</b>, акселераторлар, гранттар, crowdfunding.</p>
+<h4>Crowdfunding</h4>
+<p>(crowd – топ, funding – қаржыландыру) – Интернет арқылы көп адамнан аздаған қаражат жинап, жобаны қаржыландыру. Платформалар: <b>Kickstarter</b> (креативті жобалар), <b>IndieGoGo</b> (кез келген жоба), crowdrise (қайырымдылық). Түрлері: марапатқа негізделген, қайырымдылық, үлестік (акция), қарыздық.</p>
+<h4>Блокчейн</h4>
+<p><b>Blockchain</b> – «блоктар тізбегі»: деректер хронологиялық тәртіппен блоктарда сақталатын <b>бөлінген (орталықсыздандырылған)</b> деректер қоры. Әр блокта деректер, уақыт белгісі және алдыңғы блоктың <b>хэші</b> болады, сондықтан жазбаны өзгерту мүмкін емес.</p>
+<p>Негізгі компоненттер: блоктар тізбегі, <b>бір деңгейлі (peer-to-peer) желі</b>, <b>консенсус тетігі</b> (Proof of Work – майнинг, Proof of Stake). Криптография: ашық және жеке кілттер. Bitcoin – 2008/2009 ж., Сатоси Накамото. Қолданылуы: криптовалюта, смарт-келісімшарттар, медициналық карталар, логистика, сайлау.</p>
+<h4>IT-насихаттау (маркетинг) және жарнама</h4>
+<p>Насихаттау – тауарды/қызметті тұтынушыға жеткізу әдістері: контекстік жарнама, SEO (іздеу жүйесінде оңтайландыру), SMM (әлеуметтік желілерде маркетинг), e-mail маркетинг, баннерлер, вирустық маркетинг, таргетинг.</p>
+<p><b>Инфографика</b> – ақпаратты көрнекі (графикалық) ұсыну. Сервистер: Infogram, Easel.ly, Canva, Piktochart, Venngage.</p>`}
+];
+
+// ---------- Бір жауапты сұрақтар: [тақырып, сұрақ, [нұсқалар], дұрыс индекс, түсіндірме]
+const Q = [
+['info','Ақпараттың уақыт ағымына сәйкестігін анықтайтын қасиеті:',['Өзектілігі','Толықтығы','Дәлдігі','Объективтілігі'],0,'Өзектілік – ақпараттың дер кезінде, уақытқа сай болуы.'],
+['info','«Анамның туған күні жазда» – ақпараттың қай қасиеті бұзылған?',['Толықтығы','Өзектілігі','Құндылығы','Қолжетімділігі'],0,'Нақты күні жоқ – шешім қабылдауға жеткіліксіз, яғни толық емес.'],
+['info','«Сыртта салқын» деген ақпарат:',['Субъективті','Объективті','Толық','Дәл'],0,'Адамның пікіріне тәуелді – субъективті. «+5°C» болса – объективті.'],
+['info','Атамұра баспасы бойынша ақпараттың неше қасиеті бар?',['4','6','8','10'],0,'Атамұра – 4 (өзектілік, анықтылық, нақтылық, құндылық), Алматыкітап – 6, АрманПВ – 8.'],
+['info','«Бүгін жаңбыр жауады, қолшатыр алуды ұмытпа» – ақпараттың қай қасиетіне мысал?',['Құндылығы','Толықтығы','Объективтілігі','Түсініктілігі'],0,'Мәселені шешуге (жаңбырдан қорғануға) көмектеседі – құнды ақпарат.'],
+['info','Ақпараттың дуалдылығы дегеніміз:',['Объективті және субъективті болуы','Екілік кодта болуы','Екі рет берілуі','Екі тілде болуы'],0,'Деректер объективті, ал оларды түсіндіру әдістері субъективті.'],
+['info','«Марста тіршілік бар» – қандай ақпарат?',['Нақты емес','Өзекті','Толық','Құнды'],0,'Істің ақиқат жағдайын бейнелемейді – нақты емес ақпарат.'],
+['info','«Informatio» сөзі латын тілінен аударғанда:',['түсіндіру, мазмұндау','есептеу','сақтау','басқару'],0,'informatio – түсіндіру, мазмұндау.'],
+
+['measure','Ақпаратты өлшеудің ең кіші бірлігі:',['Бит','Байт','Бод','Кбайт'],0,'Бит – 0 немесе 1, ең кіші бірлік.'],
+['measure','1 Кбайт неше битке тең?',['8192','1024','8000','1000'],0,'1 Кбайт = 1024 байт = 1024·8 = 8192 бит (2¹³).'],
+['measure','Алфавит қуаттылығы 32. Бір символдың ақпараттық салмағы:',['5 бит','32 бит','4 бит','6 бит'],0,'N = 2ⁱ ⇒ 32 = 2⁵ ⇒ i = 5 бит.'],
+['measure','64 символды алфавитпен жазылған 100 символдан тұратын хабардың көлемі:',['75 байт','600 байт','64 байт','100 байт'],0,'i = 6 бит, I = 100·6 = 600 бит = 75 байт.'],
+['measure','1 Мбайт неше байт?',['2²⁰','2¹⁰','2³⁰','10⁶'],0,'1 Мбайт = 1024·1024 = 2²⁰ байт.'],
+['measure','«ЕНТ2026» сөзінің көлемі (1 символ – 1 байт):',['7 байт','56 байт','6 байт','7 бит'],0,'7 символ × 1 байт = 7 байт (56 бит).'],
+['measure','1 бод неге тең?',['1 бит/с','1 байт/с','8 бит/с','1 Кбит/с'],0,'Бод – тасымалдау жылдамдығы: 1 бод = 1 бит/с.'],
+['measure','Хартли формуласы:',['N = 2ⁱ','I = K·i','V = x·y·i','N = i²'],0,'N = 2ⁱ – алфавит қуаттылығы мен символ салмағының байланысы.'],
+['measure','Алфавитте 33 әріп бар. Бір символды кодтауға қажетті ең аз бит саны:',['6','5','33','8'],0,'2⁵ = 32 < 33 ≤ 64 = 2⁶ ⇒ 6 бит.'],
+['measure','Стандартты CD дискісінің сыйымдылығы:',['700 Мб','4,7 Гб','1,44 Мб','25 Гб'],0,'CD – 700 Мб, DVD – 4,7 Гб, Blu-ray – 25 Гб.'],
+['measure','4096 байт неше Кбайт?',['4','40','0,4','8'],0,'4096 / 1024 = 4 Кбайт.'],
+['measure','Кішіден үлкен өлшем бірлігіне аударғанда:',['бөлеміз','көбейтеміз','қосамыз','азайтамыз'],0,'Кіші → үлкен – бөлу, үлкен → кіші – көбейту.'],
+
+['code','ASCII кестесі бастапқыда неше битті болған?',['7','8','16','32'],0,'Алғашқы ASCII – 7 бит (128 символ), кейін 8 бит (256).'],
+['code','8 биттік ASCII кестесінде неше символ кодталады?',['256','128','65536','512'],0,'2⁸ = 256.'],
+['code','ASCII кестесінде латынның «A» әрпінің коды:',['65','97','48','32'],0,'A=65, a=97, 0=48, бос орын=32.'],
+['code','Қазақ тілінің ресми кодтау стандарты KZ-1048 қай жылы қабылданды?',['2002','1991','1998','2010'],0,'KZ-1048 – 2002 ж., Windows-1251-пен үйлесімді.'],
+['code','Бастапқы 16 биттік Unicode неше символды кодтай алады?',['65 536','256','1024','4 294 967 296'],0,'2¹⁶ = 65 536.'],
+['code','Интернетте ең кең таралған Unicode түрі:',['UTF-8','UTF-16','UTF-32','KOI8'],0,'UTF-8 – Интернет үшін, UTF-16 – Windows.'],
+['code','Масштабтағанда сапасы жоғалмайтын графика:',['Векторлық','Растрлық','Фракталдық емес','Пиксельдік'],0,'Векторлық графика формулалармен сипатталады.'],
+['code','256 түсті суреттің бір пикселіне қанша бит қажет?',['8','256','16','4'],0,'K = 2ⁱ ⇒ 256 = 2⁸ ⇒ 8 бит.'],
+['code','Экрандағы ең кіші бейне элементі:',['Пиксель','Бит','Вектор','Растр'],0,'Пиксель – ең кіші графикалық бірлік.'],
+['code','Орыс әріптері үшін ең алғашқы кодтау стандарты:',['KOI8','CP866','Windows-1251','Unicode'],0,'KOI8 – 70-жылдары ЕС ЭВМ-де қолданылған.'],
+['code','800×600 рұқсаттылықтағы 16 түсті суреттің көлемі:',['240 000 байт','480 000 байт','960 000 байт','30 000 байт'],0,'16 түс ⇒ 4 бит; 800·600·4 = 1 920 000 бит = 240 000 байт.'],
+['code','Баспа ісінде қолданылатын түс моделі:',['CMYK','RGB','HSB','ASCII'],0,'CMYK – баспа, RGB – экран.'],
+
+['num','Позициялық емес санау жүйесі:',['Рим жүйесі','Екілік','Ондық','Оналтылық'],0,'Рим жүйесінде цифр мәні орнына тәуелсіз.'],
+['num','1101₂ санын ондық жүйеге аударыңыз:',['13','11','15','12'],0,'8+4+0+1 = 13.'],
+['num','25₁₀ санын екілік жүйеге аударыңыз:',['11001','10011','11010','10101'],0,'25 = 16+8+1 = 11001₂.'],
+['num','Оналтылық жүйедегі «F» цифрының мәні:',['15','16','14','12'],0,'A=10 … F=15.'],
+['num','714₈ = ?₁₀',['460','714','458','462'],0,'7·64 + 1·8 + 4 = 460.'],
+['num','11111111₂ = ?₁₀',['255','256','127','511'],0,'2⁸ − 1 = 255.'],
+['num','101110₂ санын сегіздік жүйеге аударыңыз:',['56','46','65','27'],0,'101|110 → 5|6 → 56₈.'],
+['num','10111110₂ = ?₁₆',['BE','EB','B6','AE'],0,'1011|1110 → B|E.'],
+['num','0,625₁₀ = ?₂',['0,101','0,011','0,110','0,111'],0,'0,625·2=1,25→1; 0,25·2=0,5→0; 0,5·2=1→1 ⇒ 0,101.'],
+['num','1101,11₂ = ?₁₀',['13,75','13,5','12,75','13,25'],0,'13 + 0,5 + 0,25 = 13,75.'],
+['num','1011₂ + 110₂ = ?',['10001₂','1111₂','10011₂','11001₂'],0,'11 + 6 = 17 = 10001₂.'],
+['num','Сегіздік жүйеде қолданылмайтын цифр:',['8','7','0','5'],0,'Сегіздікте 0–7.'],
+['num','A,8₁₆ = ?₁₀',['10,5','10,8','11,5','10,08'],0,'10 + 8/16 = 10,5.'],
+['num','Екілік санның соңғы цифры 0 болса, сан:',['жұп','тақ','жай','теріс'],0,'Соңғы разряд 2⁰ – 0 болса, сан 2-ге бөлінеді.'],
+['num','315₁₀ = ?₁₆',['13B','13A','1B3','31B'],0,'315 = 1·256 + 3·16 + 11 → 13B.'],
+
+['logic','Конъюнкция – бұл:',['Логикалық көбейту (ЖӘНЕ)','Логикалық қосу (НЕМЕСЕ)','Терістеу (ЕМЕС)','Импликация'],0,'Конъюнкция – ЖӘНЕ, A∧B.'],
+['logic','Импликация A→B қай жағдайда жалған?',['A=1, B=0','A=0, B=1','A=0, B=0','A=1, B=1'],0,'Ақиқаттан жалған шықпайды: тек 1→0 = 0.'],
+['logic','Логикалық амалдардың ең жоғары приоритеті:',['ЕМЕС','ЖӘНЕ','НЕМЕСЕ','Импликация'],0,'Реті: ЕМЕС → ЖӘНЕ → НЕМЕСЕ → → → ↔.'],
+['logic','3 айнымалыдан тұратын өрнектің ақиқаттық кестесіндегі жолдар саны:',['8','6','3','9'],0,'2³ = 8.'],
+['logic','A=1, B=0, C=1 болса, A ∧ ¬B ∨ ¬C = ?',['1','0','2','Анықталмайды'],0,'¬B=1, A∧1=1; ¬C=0; 1∨0=1.'],
+['logic','¬(A ∨ B) өрнегіне тең өрнек (Де Морган заңы):',['¬A ∧ ¬B','¬A ∨ ¬B','A ∧ B','¬A ∨ B'],0,'¬(A∨B) = ¬A∧¬B.'],
+['logic','A ∨ ¬A = ?',['1','0','A','¬A'],0,'Үшінші жоқ заңы – әрқашан ақиқат.'],
+['logic','Логикалық алгебраның негізін салушы:',['Джордж Буль','Джон фон Нейман','Алан Тьюринг','Блез Паскаль'],0,'Буль алгебрасы – Джордж Буль.'],
+['logic','ГОСТ стандартында «&» белгісі бар элемент:',['Конъюнктор','Дизъюнктор','Инвертор','Триггер'],0,'«&» – ЖӘНЕ (конъюнктор), «1» – НЕМЕСЕ.'],
+['logic','1 бит ақпаратты сақтайтын логикалық құрылғы:',['Триггер','Сумматор','Инвертор','Регистр'],0,'Триггер – екі тұрақты күйі бар элемент.'],
+['logic','A ⊕ B (XOR) қашан 1-ге тең?',['A мен B әртүрлі болғанда','Екеуі де 1 болғанда','Екеуі де 0 болғанда','Әрқашан'],0,'Қатаң дизъюнкция – мәндер әртүрлі болса ақиқат.'],
+['logic','A → B өрнегіне тең өрнек:',['¬A ∨ B','A ∨ ¬B','¬A ∧ B','A ∧ ¬B'],0,'Импликация = ¬A ∨ B.'],
+['logic','ЖӘНЕ-ЕМЕС (NAND) элементі қашан 0 шығарады?',['Екі кіріс те 1 болғанда','Екі кіріс те 0 болғанда','Бір кіріс 1 болғанда','Ешқашан'],0,'NAND = ¬(x∧y): тек 1,1 болғанда 0.'],
+['logic','Эйлер-Венн диаграммасында конъюнкция:',['жиындардың қиылысуы','жиындардың бірігуі','толықтауыш','айырма'],0,'ЖӘНЕ – қиылысу, НЕМЕСЕ – бірігу.'],
+['logic','Python-да (5 > 3) and not (2 == 2) өрнегінің мәні:',['False','True','None','Қате'],0,'True and not True = True and False = False.'],
+
+['hw','Компьютер өшкенде деректері жойылатын жад:',['Жедел жад (RAM)','ROM','Қатқыл диск','Флеш-жад'],0,'ЖЕСҚ – энергияға тәуелді жад.'],
+['hw','BIOS қай жадта сақталады?',['ТЕСҚ (ROM)','RAM','Кэш','Бейнежад'],0,'BIOS тұрақты жадта (ROM/флеш) сақталады.'],
+['hw','Процессор мен жедел жад арасындағы жылдамдық айырмашылығын реттейтін жад:',['Кэш-жад','CMOS','Сыртқы жад','Бейнежад'],0,'Кэш – аса жылдам аралық жад.'],
+['hw','Компьютердің күні, уақыты, баптаулары сақталатын жад:',['CMOS','RAM','Кэш','HDD'],0,'CMOS батареядан қоректенеді.'],
+['hw','Процессордың тактілік жиілігі өлшенеді:',['Гц (МГц, ГГц)','Байтпен','Дюйммен','Бит/с'],0,'1 МГц – секундына миллион такт.'],
+['hw','Монитор экранының өлшемі өлшенеді:',['диагоналі бойынша, дюйммен','ені бойынша, см','пиксельмен','Гц'],0,'Диагональ, дюйм (≈2,54 см).'],
+['hw','Енгізу құрылғысы:',['Сканер','Принтер','Плоттер','Монитор'],0,'Сканер – ақпаратты енгізеді.'],
+['hw','Шығару құрылғысы:',['Плоттер','Микрофон','Тінтуір','Сканер'],0,'Плоттер – үлкен форматты сызбаларды шығарады.'],
+['hw','Процессордың құрамына кіреді:',['АЛҚ және басқару құрылғысы','Қатқыл диск','Бейнекарта','Қоректендіру блогы'],0,'CPU = БҚ + АЛҚ + регистрлер + кэш.'],
+['hw','Адрес шинасы 32 разрядты болса, адрестік кеңістік:',['2³² байт (4 Гб)','32 байт','2¹⁶ байт','64 Гб'],0,'Адрестік кеңістік = 2ⁿ.'],
+['hw','Компьютерді қосқанда құрылғыларды өзін-өзі тестілеу:',['POST','BIOS','CMOS','Boot'],0,'POST – Power-On Self-Test.'],
+['hw','Процессордың бір тактіде өңдейтін бит саны:',['Разрядтылық','Тактілік жиілік','Кэш көлемі','Адрестік кеңістік'],0,'Разрядтылық: 8, 16, 32, 64.'],
+['hw','Ең жылдам жад:',['Процессор регистрлері','Кэш','ЖЕСҚ','SSD'],0,'Регистр > кэш > RAM > SSD > HDD.'],
+['hw','Компьютерге жаңа құрылғылар қосып, жаңарту мүмкіндігі:',['Ашық архитектура қағидасы','Жадтың біртектілігі','Адрестілік','Программалық басқару'],0,'Ашық архитектура – IBM PC қағидасы.'],
+
+['arch','Компьютер архитектурасын 1945 жылы ұсынған ғалым:',['Джон фон Нейман','Чарльз Бэббидж','Алан Тьюринг','Билл Гейтс'],0,'Фон Нейман архитектурасы.'],
+['arch','«Программа мен деректер бір жадта сақталады» – қай қағида?',['Жадтың біртектілігі','Адрестілік','Екілік кодтау','Программалық басқару'],0,'Біртектілік – командалар мен деректер бір жадта.'],
+['arch','«Жад нөмірленген ұяшықтардан тұрады» – қай қағида?',['Адрестілік','Біртектілік','Екілік кодтау','Ашық архитектура'],0,'Әр ұяшықтың адресі бар.'],
+['arch','Фон Нейман қағидаларының саны:',['4','3','5','7'],0,'Екілік кодтау, біртектілік, адрестілік, программалық басқару.'],
+['arch','Жад ұяшығының адресін беретін шина:',['Адрес шинасы','Деректер шинасы','Басқару шинасы','USB'],0,'Адрес шинасы – бір бағытты.'],
+['arch','Процессор ішіндегі машиналық сөзді сақтайтын жылдам ұяшық:',['Регистр','Кэш','Шина','Порт'],0,'Регистр – машиналық сөз сақтайды.'],
+['arch','Арифметикалық және логикалық амалдарды орындайтын құрылғы:',['АЛҚ','Басқару құрылғысы','Жад','Шина'],0,'АЛҚ – арифметикалық-логикалық құрылғы.'],
+['arch','Келесі орындалатын команданың адресін сақтайтын регистр:',['Командалар санауышы','Аккумулятор','Жалауша регистрі','Деректер регистрі'],0,'Program Counter – командалар санауышы.'],
+['arch','Команда мен деректер жеке жадта сақталатын архитектура:',['Гарвард','Фон Нейман','Ашық','Клиент-сервер'],0,'Гарвард архитектурасы.'],
+
+['soft','Операциялық жүйе жататын ПЖ түрі:',['Жүйелік','Қолданбалы','Аспаптық','Базалық'],0,'ОЖ – жүйелік ПЖ-ның негізі.'],
+['soft','Антивирус және архиватор жататын топ:',['Сервистік (утилиттер)','Қолданбалы','Программалау жүйесі','Базалық'],0,'Утилиттер – сервистік ПЖ.'],
+['soft','MS Word жататын ПЖ түрі:',['Қолданбалы','Жүйелік','Базалық','Сервистік'],0,'Мәтіндік редактор – қолданбалы ПЖ.'],
+['soft','Құрылғыны басқаратын программа:',['Драйвер','Утилит','Компилятор','Браузер'],0,'Драйвер – құрылғы мен ОЖ арасындағы делдал.'],
+['soft','Компилятор, интерпретатор, IDE жататын топ:',['Программалау жүйелері (аспаптық)','Қолданбалы','Сервистік','Базалық'],0,'Аспаптық ПЖ.'],
+['soft','Аналық тақшаға кірістірілген базалық программа:',['BIOS','Windows','Драйвер','DxDiag'],0,'BIOS – базалық ПЖ.'],
+['soft','Ашық бастапқы кодты операциялық жүйе:',['Linux','Windows','macOS','iOS'],0,'Linux – open source.'],
+['soft','Windows-та компьютер жабдықтары туралы мәлімет беретін диагностика құралы:',['DxDiag','WinRAR','Paint','Excel'],0,'DxDiag – DirectX диагностика.'],
+['soft','Тегін таратылатын программалар:',['Freeware','Shareware','Коммерциялық','Trial'],0,'Freeware – тегін; shareware – шартты тегін.'],
+
+['pybase','Python тілінің авторы:',['Гвидо ван Россум','Деннис Ритчи','Никлаус Вирт','Бьёрн Страуструп'],0,'Guido van Rossum.'],
+['pybase','25 // 7 өрнегінің мәні:',['3','4','3.57','18'],0,'// – бөліндінің бүтін бөлігі.'],
+['pybase','25 % 7 өрнегінің мәні:',['4','3','3.57','0'],0,'% – қалдық: 25 = 3·7 + 4.'],
+['pybase','2 ** 5 мәні:',['32','10','25','7'],0,'** – дәреже.'],
+['pybase','Дұрыс емес айнымалы атауы:',['2abc','abc2','_abc','a_b_c'],0,'Атау цифрдан басталмайды.'],
+['pybase','a = input(); b = input(); print(a + b). Енгізу: 4 және 12. Нәтиже:',['412','16','4 12','Қате'],0,'input() – жол, «+» жолдарды біріктіреді.'],
+['pybase','type(3.0) нәтижесі:',["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0,'3.0 – нақты сан.'],
+['pybase','Программаны жолма-жол аударып, бірден орындайтын транслятор:',['Интерпретатор','Компилятор','Ассемблер','Редактор'],0,'Python – интерпретатор.'],
+['pybase','x = 10; x += 5; x //= 4. x = ?',['3','3.75','4','15'],0,'15 // 4 = 3.'],
+['pybase','Python-да блоктар қалай белгіленеді?',['Шегініспен','{ } жақшамен','begin…end','; белгісімен'],0,'4 бос орын шегініс.'],
+['pybase','print(7 / 2) нәтижесі:',['3.5','3','4','3.0'],0,'/ әрқашан float береді.'],
+['pybase','Python-да түсініктеме (комментарий) белгісі:',['#','//','--','/* */'],0,'# белгісі.'],
+['pybase','Өзгермейтін (immutable) реттелген тип:',['tuple','list','dict','set'],0,'Кортеж (tuple) өзгермейді.'],
+['pybase','import math; print(math.ceil(4.1)) нәтижесі:',['5','4','4.1','4.0'],0,'ceil – жоғары қарай дөңгелектеу.'],
+['pybase','d = {"a": 1, "b": 2}; print(d["b"]) нәтижесі:',['2','1','b','Қате'],0,'Кілт бойынша мән алынады.'],
+['pybase','print(abs(-7) + round(2.6)) нәтижесі:',['10','9','9.6','4'],0,'7 + 3 = 10.'],
+
+['pyflow','for i in range(1, 11, 2) циклінде i қабылдайтын мәндер:',['1, 3, 5, 7, 9','1, 3, 5, 7, 9, 11','2, 4, 6, 8, 10','1…11'],0,'Соңғы мән 11 кірмейді.'],
+['pyflow','range(5) неше мән береді?',['5','4','6','0'],0,'0,1,2,3,4.'],
+['pyflow','Қайталау саны белгісіз болғанда қолданылатын цикл:',['while','for','if','def'],0,'while – шартты цикл.'],
+['pyflow','Циклді толық тоқтататын оператор:',['break','continue','pass','return'],0,'break – циклден шығу.'],
+['pyflow','Ағымдағы итерацияны тастап, келесісіне өтетін оператор:',['continue','break','pass','exit'],0,'continue.'],
+['pyflow','s=0\nfor i in range(1,5): s+=i\nprint(s)',['10','15','4','5'],0,'1+2+3+4 = 10.'],
+['pyflow','i=1\nwhile i<20: i*=3\nprint(i)',['27','9','20','81'],0,'1→3→9→27; 27 ≥ 20 – тоқтайды.'],
+['pyflow','Сыртқы цикл 4 рет, ішкі цикл 5 рет орындалса, ішкі цикл денесі неше рет орындалады?',['20','9','5','4'],0,'4 · 5 = 20.'],
+['pyflow','Алгоритмнің нәтижеге жетуі – қай қасиеті?',['Нәтижелілік','Дискреттілік','Түсініктілік','Жалпылық'],0,'Нәтижелілік – шекті қадамнан соң нәтиже.'],
+['pyflow','Программа іске қосылып, бірақ қате нәтиже берсе – бұл қандай қате?',['Алгоритмдік (логикалық)','Синтаксистік','Орындалу уақытындағы','Компиляция қатесі'],0,'Логикалық қате интерпретатормен анықталмайды.'],
+['pyflow','Нөлге бөлу қатесі (ZeroDivisionError) – қандай қате түрі?',['Орындалу уақытындағы (run-time)','Синтаксистік','Логикалық','Қате емес'],0,'Программа орындалып жатқанда пайда болады.'],
+['pyflow','x = 7\nif x % 2 == 0: print("жұп")\nelse: print("тақ")',['тақ','жұп','7','Қате'],0,'7 % 2 = 1.'],
+['pyflow','for i in range(10, 0, -3): print(i, end=" ")',['10 7 4 1','10 7 4 1 -2','10 7 4','9 6 3'],0,'Теріс қадам, 0 кірмейді.'],
+['pyflow','Программаны қадамдап орындап, айнымалылар мәнін бақылау:',['Трассировка','Компиляция','Тестілеу','Интерпретация'],0,'Трассировка кестесі.'],
+['pyflow','for i in range(3):\n  for j in range(i): print("*", end="")\nНеше жұлдызша шығады?',['3','6','9','2'],0,'i=0→0, i=1→1, i=2→2: барлығы 3.'],
+
+['pydata','s = "Python"; print(s[0:5:2])',['Pto','Pyt','Pth','yhn'],0,'0,2,4 индекстер: P, t, o.'],
+['pydata','s = "Informatika"; print(s[-1])',['a','I','k','Қате'],0,'s[-1] – соңғы символ.'],
+['pydata','len("ЕНТ 2026") мәні:',['8','7','4','6'],0,'Бос орын да символ: 3+1+4 = 8.'],
+['pydata','"abcabc".find("c") нәтижесі:',['2','3','5','-1'],0,'Бірінші кездесу индексі.'],
+['pydata','"hello".find("z") нәтижесі:',['-1','0','None','Қате'],0,'Табылмаса find −1 қайтарады.'],
+['pydata','Python-да жолдардың тізімнен басты айырмашылығы:',['Жол өзгермейді','Жол индекстелмейді','Жолдың ұзындығы шектеулі','Жол тек сандардан тұрады'],0,'str – immutable.'],
+['pydata','a = [3, 1, 2]; a.append(5); print(len(a))',['4','3','5','11'],0,'append бір элемент қосады.'],
+['pydata','a = [5, 2, 9]; a.sort(); print(a)',['[2, 5, 9]','[9, 5, 2]','[5, 2, 9]','None'],0,'sort() өсу бойынша сұрыптайды.'],
+['pydata','random.randint(1, 6) мүмкін мәндері:',['1-ден 6-ға дейін (6 кіреді)','1-ден 5-ке дейін','0-ден 6-ға дейін','0-ден 5-ке дейін'],0,'randint екі шекті де қамтиды.'],
+['pydata','Екіөлшемді массивтің бас диагоналі шарты:',['i == j','i + j == n − 1','i < j','i > j'],0,'Бас диагональ: жол = баған.'],
+['pydata','n×n матрицада жанама диагональ шарты:',['i + j == n − 1','i == j','i + j == n','i − j == 1'],0,'Жанама диагональ.'],
+['pydata','A[5][7] массивінде неше элемент бар?',['35','12','57','36'],0,'5 · 7 = 35.'],
+['pydata','print("ab" * 3)',['ababab','ab3','ab ab ab','Қате'],0,'Жолды санға көбейту – қайталау.'],
+['pydata','ord("a") мәні:',['97','65','1','48'],0,'ord – ASCII/Unicode код.'],
+['pydata','a = [1, 2, 3, 4]; print(a[1:3])',['[2, 3]','[1, 2, 3]','[2, 3, 4]','[1, 2]'],0,'1 және 2 индекстер.'],
+['pydata','"Ana".upper() нәтижесі:',['ANA','ana','Ana','aNA'],0,'upper – бас әріпке.'],
+['pydata','a = [4, 7, 1]; print(max(a) - min(a))',['6','3','11','7'],0,'7 − 1 = 6.'],
+['pydata','"a,b,c".split(",") нәтижесі:',["['a', 'b', 'c']","'abc'","['a,b,c']","('a','b','c')"],0,'split – тізімге бөледі.'],
+
+['pyfunc','Python-да функцияны анықтайтын қызметтік сөз:',['def','function','func','define'],0,'def – define.'],
+['pyfunc','Функциядан мән қайтаратын оператор:',['return','break','print','exit'],0,'return.'],
+['pyfunc','Рекурсияның міндетті шарты:',['Тоқтау (базалық) шарты','Цикл болуы','Глобалды айнымалы','Екі параметр'],0,'Әйтпесе шексіз шақыру, стек толады.'],
+['pyfunc','def f(n): return 1 if n==0 else n*f(n-1)\nprint(f(4))',['24','10','4','120'],0,'4! = 24.'],
+['pyfunc','Фибоначчи тізбегінің 7-мүшесі (1, 1, 2, …):',['13','8','21','11'],0,'1,1,2,3,5,8,13.'],
+['pyfunc','Евклид алгоритмі табады:',['ЕҮОБ (ең үлкен ортақ бөлгіш)','ЕКОЕ','Факториал','Жай сандар'],0,'gcd(a, b).'],
+['pyfunc','Файлдың соңына жаңа деректер қосып жазу режимі:',["'a'","'w'","'r'","'x+'"],0,"'a' – append."],
+['pyfunc',"'w' режимінде бар файлды ашсақ:",['Ескі мазмұны өшіріліп, жаңадан жазылады','Соңына қосылады','Қате шығады','Тек оқылады'],0,'w – қайта жазу.'],
+['pyfunc','Файлдың барлық жолдарын тізім түрінде оқитын әдіс:',['readlines()','readline()','read()','write()'],0,'readlines() – жолдар тізімі.'],
+['pyfunc','Атаусыз қысқа функция:',['lambda','def','class','global'],0,'f = lambda x: x*2.'],
+['pyfunc','f = lambda x, y: x * y + 1; print(f(3, 4))',['13','12','7','8'],0,'3·4 + 1 = 13.'],
+['pyfunc','Функция шақырылғанда берілетін нақты мән:',['Аргумент','Параметр','Идентификатор','Оператор'],0,'Анықтағанда – параметр, шақырғанда – аргумент.'],
+['pyfunc','with open("a.txt") as f: ... – артықшылығы:',['Файл автоматты түрде жабылады','Файл жылдам оқылады','Файл шифрланады','Файл екілік режимде ашылады'],0,'with контекст менеджері.'],
+['pyfunc','Функция ішінде глобалды айнымалыны өзгерту үшін:',['global','local','def','static'],0,'global s.'],
+
+['algo','Көрші элементтерді салыстырып, ауыстыратын сұрыптау әдісі:',['Көпіршік','Таңдау','Жылдам','Біріктіру'],0,'Bubble sort.'],
+['algo','Тірек элемент таңдап, массивті екіге бөлетін сұрыптау:',['Жылдам сұрыптау (Quick Sort)','Көпіршік','Кірістіру','Таңдау'],0,'Quick Sort – Хоар.'],
+['algo','Ең кіші элементті тауып, бірінші орынмен ауыстыратын әдіс:',['Таңдау','Кірістіру','Көпіршік','Шелл'],0,'Selection sort.'],
+['algo','Екілік іздеу қандай массивте жүргізіледі?',['Сұрыпталған','Кез келген','Екіөлшемді','Бос'],0,'Тек реттелген массивте.'],
+['algo','sorted(a) мен a.sort() айырмашылығы:',['sorted жаңа тізім қайтарады, sort тізімнің өзін өзгертеді','Айырмашылығы жоқ','sort жаңа тізім қайтарады','sorted тек сандарды сұрыптайды'],0,'sort() None қайтарады.'],
+['algo','Бағытталған графтағы байланыс сызығы:',['Доға','Қабырға','Ілмек','Төбе'],0,'Бағытталмағанда – қабырға.'],
+['algo','Төбені өзімен қосатын қабырға:',['Ілмек','Доға','Еселі қабырға','Жол'],0,'Ілмек (петля).'],
+['algo','Төбеден шығатын қабырғалар саны:',['Төбенің дәрежесі','Графтың салмағы','Жол ұзындығы','Төбе индексі'],0,'Дәреже.'],
+['algo','Бір төбеден басқа төбелерге ең қысқа жолды табатын алгоритм:',['Дейкстра','Крускал','Прим','Көпіршік'],0,'Dijkstra.'],
+['algo','Минималды қаңқалық ағашты табатын алгоритм:',['Прим (Крускал)','Дейкстра','BFS','Екілік іздеу'],0,'Прим және Крускал.'],
+['algo','Ілмегі де, еселі қабырғалары да жоқ граф:',['Қарапайым граф','Мультиграф','Аралас граф','Толық граф'],0,'Қарапайым граф.'],
+['algo','Енге қарай іздеу (BFS) қандай құрылымды қолданады?',['Кезек (queue)','Стек','Ағаш','Сөздік'],0,'DFS – стек, BFS – кезек.'],
+['algo','Графта 5 қабырға болса, барлық төбелер дәрежелерінің қосындысы:',['10','5','25','2,5'],0,'Әр қабырға 2 дәреже береді.'],
+['algo','Көпіршік әдісімен [4, 1, 3] массивінің 1-өтуінен кейінгі түрі:',['[1, 3, 4]','[1, 4, 3]','[4, 1, 3]','[3, 1, 4]'],0,'(4,1)→1,4,3; (4,3)→1,3,4.'],
+
+['excel','Excel-де формула қай белгіден басталады?',['=','+','$','#'],0,'Формула «=» белгісімен басталады.'],
+['excel','Абсолютті сілтеме:',['$A$1','A1','$A1','A$1'],0,'Екі бөлігі де бекітілген.'],
+['excel','C1 ұяшығындағы =A1*B1 формуласы C3-ке көшірілсе:',['=A3*B3','=A1*B1','=A2*B2','=C3*B3'],0,'Салыстырмалы сілтеме 2 жолға жылжиды.'],
+['excel','C1 ұяшығындағы =A1*$B$1 формуласы C2-ге көшірілсе:',['=A2*$B$1','=A2*$B$2','=A1*$B$1','=B2*$B$1'],0,'$B$1 өзгермейді.'],
+['excel','A1:C4 ауқымындағы ұяшықтар саны:',['12','7','3','4'],0,'3 баған × 4 жол = 12.'],
+['excel','#ДЕЛ/0! қатесінің себебі:',['Нөлге бөлу','Қате сілтеме','Функция атауы қате','Баған ені жетпейді'],0,'Ұяшықтағы формулада нөлге бөлу бар.'],
+['excel','#ИМЯ? қатесі қашан шығады?',['Функция немесе атау танылмағанда','Нөлге бөлгенде','Мән жоқ болғанда','Сілтеме жойылғанда'],0,'Мысалы, =СУМ(A1:A3) – атау қате.'],
+['excel','=ЕСЛИ(A1>10; "иә"; "жоқ"), A1 = 7 болса нәтиже:',['жоқ','иә','7','ЛОЖЬ'],0,'7 > 10 – жалған.'],
+['excel','A1=2, A2=4, A3=6 болса, =СРЗНАЧ(A1:A3) нәтижесі:',['4','12','6','2'],0,'(2+4+6)/3 = 4.'],
+['excel','Excel-де дәрежеге шығару операторы:',['^','**','%','&'],0,'=2^10 = 1024.'],
+['excel','Excel 2007-ден бастап парақтағы жолдар саны:',['1 048 576','65 536','16 384','256'],0,'1 048 576 жол, 16 384 баған.'],
+['excel','Салыстырмалы сілтемені абсолюттіге ауыстыратын перне:',['F4','F2','F5','F12'],0,'F4.'],
+['excel','Excel-де «тең емес» операторы:',['<>','!=','≠','=!'],0,'<> .'],
+['excel','Сандары бар ұяшықтар санын есептейтін функция:',['СЧЁТ (COUNT)','СУММ','МАКС','ДЛСТР'],0,'COUNT.'],
+['excel','Ұяшықта ##### белгілері шығуы:',['Баған ені жетпейді','Нөлге бөлу','Қате сілтеме','Мән жоқ'],0,'Бағанды кеңейту керек.'],
+['excel','Болжау дәлдігін көрсететін R² коэффициенті 1-ге жақын болса:',['Болжау дәл','Болжау қате','Тренд жоқ','Деректер бос'],0,'R² – сенімділік коэффициенті.'],
+['excel','=ДЛСТР("Excel") нәтижесі:',['5','4','6','E'],0,'ДЛСТР – символдар саны.'],
+
+['web','HTML – бұл:',['Гипермәтіндік белгілеу тілі','Программалау тілі','ДҚБЖ','Стильдер кестесі'],0,'HyperText Markup Language.'],
+['web','Жұпсыз тег:',['<br>','<p>','<b>','<table>'],0,'<br>, <hr>, <img> – жұпсыз.'],
+['web','Гиперсілтеме жасайтын тег:',['<a href="…">','<link>','<img src>','<href>'],0,'<a> тегі, href атрибуты.'],
+['web','<img> тегінің міндетті атрибуты:',['src','alt','width','href'],0,'src – сурет адресі.'],
+['web','Кестедегі жолды анықтайтын тег:',['<tr>','<td>','<th>','<row>'],0,'tr – table row.'],
+['web','Нөмірленген тізім тегі:',['<ol>','<ul>','<li>','<dl>'],0,'ol – ordered list.'],
+['web','Ең үлкен тақырып тегі:',['<h1>','<h6>','<head>','<title>'],0,'h1 – ең үлкен.'],
+['web','#FF0000 түс коды:',['Қызыл','Жасыл','Көк','Ақ'],0,'RR=FF.'],
+['web','Сырғымалы жол жасайтын тег:',['<marquee>','<scroll>','<move>','<run>'],0,'<marquee>.'],
+['web','CSS-те класс селекторы белгісі:',['.','#','*','@'],0,'.class, #id.'],
+['web','Сыртқы CSS файлын қосатын тег:',['<link rel="stylesheet">','<style>','<css>','<script>'],0,'<link>.'],
+['web','Серверде орындалатын тіл:',['PHP','HTML','CSS','JavaScript (браузерде)'],0,'PHP – server-side.'],
+['web','PHP-да айнымалы қай белгімен басталады?',['$','@','#','&'],0,'$name.'],
+['web','JavaScript-те тінтуірмен бір рет шерту оқиғасы:',['onclick','ondblclick','onload','onmouseover'],0,'onclick.'],
+['web','MySQL-ді браузер арқылы басқаратын web-интерфейс:',['phpMyAdmin','Apache','Notepad++','Access'],0,'phpMyAdmin.'],
+['web','JavaScript тілін ойлап тапқан:',['Брендан Айк','Тим Бернерс-Ли','Расмус Лердорф','Гвидо ван Россум'],0,'Brendan Eich, Netscape.'],
+['web','«Каскадтық стильдер кестесі» терминін енгізген:',['Хокон Виум Ли','Брендан Айк','Тим Бернерс-Ли','Эдгар Кодд'],0,'1994 ж.'],
+['web','Анимация үшін қолданылатын сурет форматы:',['GIF','JPEG','BMP','PNG'],0,'GIF – анимация.'],
+['web','Кесте ұяшықтарын көлденеңінен біріктіретін атрибут:',['colspan','rowspan','cellpadding','border'],0,'colspan – бағандар бойынша.'],
+['web','CSS-те ішкі шегіністі (padding) анықтайтын қасиет:',['padding','margin','border','spacing'],0,'margin – сыртқы шегініс.'],
+
+['db','Реляциялық деректер моделін ұсынған:',['Эдгар Кодд','Джон фон Нейман','Билл Гейтс','Чарльз Бэббидж'],0,'1970 ж. Э. Ф. Кодд.'],
+['db','Кестедегі әр жазбаны бірмәнді анықтайтын өріс:',['Бастапқы (негізгі) кілт','Сыртқы кілт','Индекс','Атрибут'],0,'Primary key – қайталанбайды.'],
+['db','Реляциялық ДҚ-да кестенің жолы:',['Жазба','Өріс','Кілт','Сұраныс'],0,'Жол – жазба, баған – өріс.'],
+['db','MS Access-тің деректерді сақтайтын негізгі нысаны:',['Кесте','Сұраныс','Форма','Есеп'],0,'Кесте.'],
+['db','Access-те шарт бойынша деректерді іріктейтін нысан:',['Сұраныс','Форма','Есеп','Макрос'],0,'Сұраныс (рус. запрос) – шарт бойынша іріктеу құралы.'],
+['db','Access-те деректерді басып шығаруға арналған нысан:',['Есеп','Форма','Кесте','Модуль'],0,'Есеп (рус. отчёт) – деректерді көрнекі түрде басып шығарады.'],
+['db','MS Access-те неше негізгі нысан бар?',['7','5','4','6'],0,'Кесте, сұраныс, форма, есеп, макрос, модуль, беттер.'],
+['db','SQL-де деректерді таңдайтын команда:',['SELECT','INSERT','UPDATE','DELETE'],0,'SELECT.'],
+['db','SQL-де жаңа жазба қосатын команда:',['INSERT INTO','ADD','UPDATE','CREATE'],0,'INSERT INTO … VALUES.'],
+['db','SQL-де кему бойынша сұрыптау:',['ORDER BY … DESC','ORDER BY … ASC','SORT DESC','GROUP BY'],0,'DESC – кему.'],
+['db','SQL-де жазбаларды жоятын команда:',['DELETE FROM','DROP TABLE','REMOVE','ERASE'],0,'DROP – кестені толық жояды.'],
+['db','Ағаш тәрізді ДҚ моделі:',['Иерархиялық','Желілік','Реляциялық','Объектілік'],0,'Иерархиялық.'],
+['db','SELECT * FROM users – «*» нені білдіреді?',['Барлық өрістер','Көбейту','Барлық кестелер','Бос мән'],0,'* – барлық бағандар.'],
+['db','Бір мұғалім – көп оқушы. Бұл байланыс түрі:',['Бірге-көп (1:∞)','Бірге-бір','Көпке-көп','Байланыс жоқ'],0,'1:∞.'],
+['db','SQL-де жазбаны өзгертетін команда:',['UPDATE … SET','ALTER','CHANGE','MODIFY'],0,'UPDATE.'],
+['db','WHERE name LIKE "А%" шарты:',['«А» әрпінен басталатын аттар','«А» әрпімен аяқталатын','Тек «А»','«А» жоқ'],0,'% – кез келген символдар тізбегі.'],
+
+['ai','«Жасанды интеллект» терминін 1956 жылы енгізген:',['Джон Маккарти','Алан Тьюринг','Фрэнк Розенблатт','Джон фон Нейман'],0,'Дартмут конференциясы.'],
+['ai','Машинаның ойлай алатынын тексеретін тест:',['Тьюринг тесті','POST','Хартли тесті','Мур тесті'],0,'1950 ж.'],
+['ai','Жасанды нейрон моделін 1943 жылы ұсынғандар:',['Мак-Каллок және Питтс','Розенблатт және Минский','Кодд және Бахман','Буль және Морган'],0,'McCulloch & Pitts.'],
+['ai','Перцептронды жасаған ғалым:',['Фрэнк Розенблатт','Уоррен Мак-Каллок','Джон Маккарти','Джеффри Хинтон'],0,'1957 ж.'],
+['ai','Нейрондағы байланыс күшін көрсететін шама:',['Салмақ (w)','Шек','Кіріс','Активация'],0,'Салмақ – weight.'],
+['ai','Биологиялық нейронда сигналды қабылдайтын бөлік:',['Дендрит','Аксон','Ядро','Мембрана'],0,'Дендрит қабылдайды, аксон береді.'],
+['ai','Дұрыс жауабы белгілі деректермен оқыту:',['Мұғаліммен оқыту','Мұғалімсіз оқыту','Күшейтілген оқыту','Терең іздеу'],0,'Supervised learning.'],
+['ai','Деректерді жауапсыз топтарға бөлу (кластерлеу):',['Мұғалімсіз оқыту','Мұғаліммен оқыту','Күшейтілген оқыту','Регрессия'],0,'Unsupervised learning.'],
+['ai','«Марапат/жаза» арқылы үйрену:',['Күшейтілген оқыту','Мұғаліммен оқыту','Мұғалімсіз оқыту','Кластерлеу'],0,'Reinforcement learning.'],
+['ai','x₁=1, x₂=0, w₁=0,7, w₂=0,4, шек θ=0,5. Нейрон шығысы:',['1','0','0,7','1,1'],0,'S = 0,7 ≥ 0,5 ⇒ 1.'],
+['ai','Көпқабатты желіде кіріс пен шығыс арасындағы қабат:',['Жасырын қабат','Сыртқы қабат','Негізгі қабат','Бос қабат'],0,'Hidden layer.'],
+['ai','Нейрон шығысын анықтайтын функция:',['Активация функциясы','Хэш-функция','Мақсат функциясы','Лямбда-функция'],0,'Мысалы, сатылы функция.'],
+['ai','ЖИ жүйесінің екі негізгі міндеті:',['Білімді модельдеу және пайымдауды модельдеу','Кодтау және декодтау','Енгізу және шығару','Сақтау және жою'],0,'Материал бойынша.'],
+
+['tech','Шынайы әлемнің үстіне виртуалды нысандарды қосатын технология:',['AR','VR','VM','AI'],0,'Augmented Reality.'],
+['tech','Pokémon GO ойыны қай технологияға мысал?',['Кеңейтілген шынайылық (AR)','Виртуалды шынайылық (VR)','Виртуалды машина','Блокчейн'],0,'Камера арқылы шынайы ортаға нысан қосады.'],
+['tech','Пайдаланушыны толық жасанды әлемге енгізетін технология:',['VR','AR','IoT','GPS'],0,'Virtual Reality.'],
+['tech','Виртуалды машиналарды басқаратын программа:',['Гипервизор','Драйвер','Компилятор','BIOS'],0,'Hypervisor.'],
+['tech','Oracle VirtualBox – гипервизордың қай түрі?',['2-тип (хостталған)','1-тип','0-тип','3-тип'],0,'ОЖ үстінде жұмыс істейді.'],
+['tech','Виртуалды машинадағы ОЖ қалай аталады?',['Қонақ (гость) ОЖ','Хост ОЖ','Базалық ОЖ','Негізгі ОЖ'],0,'Хост – негізгі, гость – виртуалды.'],
+['tech','Транзисторлар саны әр 2 жыл сайын екі есе артады – бұл:',['Мур заңы','Ом заңы','Хартли заңы','Фон Нейман қағидасы'],0,'Гордон Мур, 1965.'],
+['tech','Электронды кітаптардың экран технологиясы:',['E-ink','OLED','LCD','CRT'],0,'Қағазға ұқсас, жарық шашпайды.'],
+['tech','Алғашқы VR шлемі «Дамокл қылышын» жасаған:',['Айвен Сазерленд','Мортон Хейлиг','Джарон Ланье','Палмер Лаки'],0,'1968 ж.'],
+['tech','Смартфонның кеңістіктегі бағытын (бұрылуын) анықтайтын датчик:',['Гироскоп','GPS','Микрофон','NFC'],0,'Акселерометр – үдеу, гироскоп – бұрылу.'],
+['tech','VR/AR технологиясының үш компоненті:',['Құрылғы, программалық жасақтама, контент','Процессор, жад, диск','Кіріс, өңдеу, шығыс','Сервер, клиент, желі'],0,'Материал бойынша.'],
+
+['biz','Интернет арқылы көп адамнан аздап қаражат жинау:',['Crowdfunding','Блокчейн','Венчур','Майнинг'],0,'Халықтық қаржыландыру.'],
+['biz','Креативті жобаларға арналған ең танымал crowdfunding платформасы:',['Kickstarter','Infogram','Easel.ly','GitHub'],0,'Kickstarter.'],
+['biz','Блокчейндегі әр блокта алдыңғы блоктың … сақталады:',['хэші','толық көшірмесі','паролі','мекенжайы'],0,'Хэш тізбекті байланыстырады.'],
+['biz','Блокчейн – қандай деректер қоры?',['Бөлінген (орталықсыздандырылған)','Орталықтандырылған','Иерархиялық','Жергілікті'],0,'Peer-to-peer желіде.'],
+['biz','Startup терминін енгізген (материал бойынша):',['Стив Бланк','Пол Грэм','Илон Маск','Стив Джобс'],0,'Стив Бланк; Пол Грэм – «Startup = өсу».'],
+['biz','MVP дегеніміз:',['Минималды өміршең өнім','Ең үздік ойыншы','Негізгі бизнес-жоспар','Венчурлік қор'],0,'Minimum Viable Product.'],
+['biz','Тәуекелді жобаларға инвестиция салатын қор:',['Венчурлік қор','Зейнетақы қоры','Резервтік қор','Crowdfunding'],0,'Венчур – тәуекел.'],
+['biz','Инфографика құруға арналған онлайн-сервис:',['Infogram','Kickstarter','phpMyAdmin','VirtualBox'],0,'Infogram, Easel.ly, Canva.'],
+['biz','Блокчейндегі ортақ шешім қабылдау тетігі:',['Консенсус','Компиляция','Индекстеу','Фрейм'],0,'PoW, PoS.'],
+['biz','Іздеу жүйелерінде сайтты жоғары позицияға шығару:',['SEO','SMM','MVP','SQL'],0,'Search Engine Optimization.']
+];
+
+// ---------- Бірнеше жауапты сұрақтар: [тақырып, сұрақ, [6 нұсқа], [дұрыс индекстер], түсіндірме]
+const MQ = [
+['info','Ақпараттың қасиеттері:',['Өзектілік','Толықтық','Дискреттілік','Объективтілік','Жиілік','Разрядтылық'],[0,1,3],'Дискреттілік – алгоритм қасиеті, жиілік пен разрядтылық – процессор сипаттамасы.'],
+['measure','Дұрыс теңдіктер:',['1 байт = 8 бит','1 Кбайт = 1024 байт','1 Мбайт = 1000 Кбайт','1 Гбайт = 1024 Мбайт','1 бит = 8 байт','1 Тбайт = 1024 Мбайт'],[0,1,3],'Барлық көршілес бірліктер 1024 есе ерекшеленеді.'],
+['num','10-ға тең сандар:',['1010₂','12₈','A₁₆','1100₂','10₁₆','11₈'],[0,1,2],'1100₂=12, 10₁₆=16, 11₈=9.'],
+['num','Позициялық санау жүйелері:',['Екілік','Рим','Ондық','Оналтылық','Мысыр иероглифтік','Сегіздік'],[0,2,3,5],'Рим және мысыр жүйелері – позициялық емес.'],
+['logic','A=1, B=0 болғанда ақиқат (1) болатын өрнектер:',['A ∨ B','A ∧ B','A → B','A ⊕ B','¬A ∧ B','B → A'],[0,3,5],'A∧B=0, A→B=1→0=0, ¬A∧B=0.'],
+['logic','Логикалық элементтер (вентильдер):',['Конъюнктор','Дизъюнктор','Инвертор','Регистр','Шина','Кэш'],[0,1,2],'Регистр, шина, кэш – процессор/жад бөліктері.'],
+['hw','Ішкі жадқа жататындар:',['ЖЕСҚ (RAM)','ТЕСҚ (ROM)','Кэш-жад','Қатқыл диск','Флеш-жад','DVD-диск'],[0,1,2],'HDD, флеш, DVD – сыртқы жад.'],
+['hw','Енгізу құрылғылары:',['Пернетақта','Сканер','Микрофон','Принтер','Монитор','Колонка'],[0,1,2],'Принтер, монитор, колонка – шығару.'],
+['hw','Процессордың негізгі сипаттамалары:',['Тактілік жиілік','Разрядтылық','Кэш көлемі','Экран диагоналі','Дюйм саны','Принтер жылдамдығы'],[0,1,2],'Диагональ – монитор сипаттамасы.'],
+['arch','Фон Нейман қағидалары:',['Екілік кодтау','Жадтың біртектілігі','Адрестілік','Ашық архитектура','Программалық басқару','Параллельдік'],[0,1,2,4],'Ашық архитектура – IBM PC қағидасы.'],
+['soft','Жүйелік программалық жасақтамаға жататындар:',['Windows','Linux','Драйверлер','MS Word','Photoshop','Excel'],[0,1,2],'Word, Photoshop, Excel – қолданбалы.'],
+['pybase','Python-дағы деректер типтері:',['int','float','str','char','real','bool'],[0,1,2,5],'char және real Python-да жоқ (Pascal/C типтері).'],
+['pybase','Дұрыс айнымалы атаулары:',['summa','_x1','my_var','1st','for','a-b'],[0,1,2],'Цифрдан басталмайды, қызметтік сөз емес, «-» болмайды.'],
+['pyflow','Цикл операторлары мен оларды басқару сөздері:',['for','while','break','if','elif','def'],[0,1,2],'if, elif – тармақталу, def – функция.'],
+['pyflow','range(2, 10, 3) береді:',['2','5','8','10','11','3'],[0,1,2],'2, 5, 8; 10 кірмейді.'],
+['pydata','Тізім әдістері:',['append()','insert()','remove()','upper()','find()','isdigit()'],[0,1,2],'upper, find, isdigit – жол әдістері.'],
+['pydata','s = "informatika" болса, ақиқат тұжырымдар:',['len(s) == 11','s[0] == "i"','s[-1] == "a"','s.count("a") == 1','s[2] == "n"','s.find("z") == 0'],[0,1,2],'count("a") = 2, s[2] = "f", find табылмаса −1.'],
+['pyfunc','Python-дағы файлды ашу режимдері:',["'r'","'w'","'a'","'d'","'e'","'p'"],[0,1,2],"r – оқу, w – жазу, a – қосу."],
+['algo','O(n²) күрделілігі бар сұрыптау әдістері:',['Көпіршік','Таңдау','Кірістіру','Жылдам','Біріктіру','Екілік іздеу'],[0,1,2],'Quick, Merge – O(n·log n); екілік іздеу – сұрыптау емес.'],
+['algo','Графтағы ең қысқа жол / қаңқалық ағаш алгоритмдері:',['Дейкстра','Прим','Крускал','Көпіршік','Таңдау','Хартли'],[0,1,2],'Көпіршік, таңдау – сұрыптау.'],
+['excel','Excel-дегі статистикалық/математикалық функциялар:',['СУММ','СРЗНАЧ','МАКС','ДЛСТР','СТРОЧН','ПСТР'],[0,1,2],'ДЛСТР, СТРОЧН, ПСТР – мәтіндік.'],
+['excel','Аралас сілтемелер:',['$A1','A$1','$B5','$A$1','A1','B5'],[0,1,2],'$A$1 – абсолютті, A1 – салыстырмалы.'],
+['web','Жұпсыз HTML тегтері:',['<br>','<hr>','<img>','<p>','<table>','<b>'],[0,1,2],'Қалғандары жабылатын тегті қажет етеді.'],
+['web','CSS-ті қосу тәсілдері:',['style атрибуты (inline)','<style> тегі','<link> арқылы сыртқы файл','<css> тегі','<script> тегі','<head> тегі'],[0,1,2],'<css> тегі жоқ.'],
+['db','SQL командалары:',['SELECT','INSERT','UPDATE','PRINT','INPUT','RANGE'],[0,1,2],'print, input, range – Python функциялары.'],
+['db','MS Access нысандары:',['Кесте','Сұраныс','Форма','Слайд','Ұяшық','Диаграмма'],[0,1,2],'Слайд – PowerPoint, ұяшық – Excel.'],
+['ai','Машиналық оқыту түрлері:',['Мұғаліммен','Мұғалімсіз','Күшейтілген','Компиляциялық','Синтаксистік','Иерархиялық'],[0,1,2],'Supervised, unsupervised, reinforcement.'],
+['tech','1-типті гипервизорлар:',['VMware ESXi','Microsoft Hyper-V','Xen','VirtualBox','VMware Workstation','Parallels Desktop'],[0,1,2],'Соңғы үшеуі – 2-тип.'],
+['tech','AR құрылғылары мен мысалдары:',['Google Glass','Microsoft HoloLens','Pokémon GO','CAVE бөлмесі','Авиасимулятор','Sensorama'],[0,1,2],'CAVE, авиасимулятор, Sensorama – VR.'],
+['biz','Crowdfunding платформалары:',['Kickstarter','IndieGoGo','crowdrise','Infogram','Canva','VirtualBox'],[0,1,2],'Infogram, Canva – инфографика.']
+];
+
+// ---------- Карточкалар: [тақырып, алды, арты]
+const CARDS = [
+['info','Атамұра бойынша ақпарат қасиеттері (4)','Өзектілік, анықтылық, нақтылық, құндылық'],
+['info','Алматыкітап бойынша ақпарат қасиеттері (6)','Сенімділік, толықтық, өзектілік, құндылық, объективтілік, түсініктілік'],
+['info','АрманПВ бойынша қасиеттер (8)','Өзектілік, нақтылық, дәлдік, қолжетімдік, объективтілік, толықтық, құндылық, анықтылық'],
+['info','Ақпаратпен жүргізілетін процестер','Жинау, сақтау, өңдеу, тасымалдау, іздеу, қорғау'],
+['measure','Хартли формуласы','N = 2ⁱ (N – алфавит қуаттылығы, i – символ салмағы)'],
+['measure','Ақпарат көлемі формуласы','I = K · i (K – символдар саны)'],
+['measure','1 Кбайт = ? бит','2¹³ = 8192 бит'],
+['measure','1 Гбайт = ? байт','2³⁰ байт'],
+['measure','Бод','Тасымалдау жылдамдығы: 1 бод = 1 бит/с'],
+['measure','CD / DVD сыйымдылығы','CD – 700 Мб, DVD – 4,7 Гб'],
+['code','ASCII: 0, A, a кодтары','48, 65, 97'],
+['code','ASCII стандартты / баламалы бөлігі','0–127 / 128–255'],
+['code','KZ-1048','Қазақ тілінің ресми кодтау стандарты, 2002 ж.'],
+['code','UTF-8 символ ұзындығы','1-ден 4 байтқа дейін'],
+['code','Графикалық көлем формуласы','V = x · y · i, K = 2ⁱ (K – түстер саны)'],
+['code','Растрлық vs векторлық','Растр – пиксельдер (масштабтағанда бұзылады); вектор – фигуралар (бұзылмайды)'],
+['num','Оналтылық цифрлар A…F','A=10, B=11, C=12, D=13, E=14, F=15'],
+['num','Екілік → сегіздік','3 разрядтан топтау (триада)'],
+['num','Екілік → оналтылық','4 разрядтан топтау (тетрада)'],
+['num','Ондық → басқа жүйе','Негізге бөліп, қалдықтарды кері ретпен жазу'],
+['num','Бөлшекті ондықтан аудару','Бөлшек бөлігін негізге көбейту, бүтін бөліктерді ретімен жазу'],
+['logic','Амалдар приоритеті','() → ЕМЕС → ЖӘНЕ → НЕМЕСЕ/XOR → → → ↔'],
+['logic','Импликация A→B жалған болады…','Тек A=1, B=0 болғанда'],
+['logic','Эквиваленттілік A↔B ақиқат…','A мен B мәндері бірдей болғанда'],
+['logic','Де Морган заңдары','¬(A∧B)=¬A∨¬B; ¬(A∨B)=¬A∧¬B'],
+['logic','Ақиқаттық кестесінің жолдары','2ⁿ (n – айнымалылар саны)'],
+['logic','Триггер','1 бит ақпаратты сақтайтын логикалық элемент'],
+['hw','RAM','Жедел жад: уақытша, ток өшсе деректер жойылады'],
+['hw','ROM','Тұрақты жад: тек оқу, BIOS сақталады'],
+['hw','Кэш','Процессор мен RAM арасындағы аса жылдам жад (L1, L2, L3)'],
+['hw','CMOS','Күн, уақыт, баптаулар; батареядан қоректенеді'],
+['hw','POST','Қосқанда құрылғыларды өзін-өзі тестілеу'],
+['hw','Адрестік кеңістік','2ⁿ, n – адрес шинасының разрядтылығы'],
+['arch','Фон Нейман қағидалары (4)','Екілік кодтау, жадтың біртектілігі, адрестілік, программалық басқару'],
+['arch','Шина түрлері','Деректер, адрес, басқару шиналары'],
+['arch','Регистр','Процессордағы машиналық сөзді сақтайтын жылдам ұяшық'],
+['soft','ПЖ түрлері','Базалық, жүйелік, сервистік, қолданбалы, аспаптық (программалау жүйелері)'],
+['soft','Драйвер','Құрылғыны басқаратын жүйелік программа'],
+['pybase','// және %','Бүтін бөлігі және қалдық: 25//7=3, 25%7=4'],
+['pybase','input() қайтаратын тип','str (жол) – санға int() арқылы түрлендіру керек'],
+['pybase','Компилятор vs интерпретатор','Компилятор – бүкіл программаны бірден; интерпретатор – жолма-жол'],
+['pybase','Python авторы','Гвидо ван Россум (Нидерланды)'],
+['pyflow','range(a, b, c)','a-дан b-ға дейін (b кірмейді), c қадаммен'],
+['pyflow','break / continue','break – циклден шығу; continue – келесі итерацияға өту'],
+['pyflow','Алгоритм қасиеттері','Дискреттілік, түсініктілік, анықтылық, нәтижелілік, жалпылық'],
+['pyflow','Қате түрлері','Синтаксистік, орындалу уақытындағы (run-time), алгоритмдік (логикалық)'],
+['pydata','s[i:j:k]','i-ден j-ге дейін (j кірмейді) k қадаммен'],
+['pydata','find() vs index()','Табылмаса: find → −1, index → қате'],
+['pydata','Бас / жанама диагональ','i == j / i + j == n − 1'],
+['pydata','random.randint(a, b)','a мен b аралығындағы бүтін сан, b кіреді'],
+['pyfunc','Параметр vs аргумент','Параметр – анықтағанда; аргумент – шақырғандағы нақты мән'],
+['pyfunc','Файл режимдері','r – оқу, w – жазу (өшіріп), a – соңына қосу, b – екілік, + – оқу/жазу'],
+['pyfunc','Рекурсия','Функцияның өзін-өзі шақыруы; тоқтау шарты міндетті'],
+['algo','Quick Sort','Тірек элемент → кішілері солға, үлкендері оңға; O(n log n)'],
+['algo','Дейкстра','Бір төбеден барлық төбеге ең қысқа жол'],
+['algo','Прим / Крускал','Минималды қаңқалық ағаш'],
+['algo','Қабырға vs доға','Қабырға – бағытсыз; доға – бағытталған графта'],
+['algo','Мультиграф','Еселі қабырғалары бар граф'],
+['excel','Абсолютті / аралас сілтеме','$A$1 / $A1, A$1 (F4 пернесі)'],
+['excel','#ДЕЛ/0! #ЗНАЧ! #ИМЯ?','Нөлге бөлу / қате аргумент / атау танылмады'],
+['excel','#ССЫЛКА! #Н/Д #ЧИСЛО!','Қате сілтеме / мән жоқ / сан қате'],
+['excel','Excel 2007+ парақ өлшемі','16 384 баған × 1 048 576 жол'],
+['excel','ЕСЛИ синтаксисі','=ЕСЛИ(шарт; ақиқат_мән; жалған_мән)'],
+['web','HTML құжат құрылымы','<html> → <head> (<title>) → <body>'],
+['web','Жұпсыз тегтер','<br>, <hr>, <img>, <input>, <meta>'],
+['web','CSS селекторлары','тег, .класс, #идентификатор'],
+['web','PHP','Серверде орындалады, <?php ?>, айнымалы $, echo'],
+['web','JavaScript авторы','Брендан Айк (Netscape, 1995)'],
+['db','Э. Кодд','1970 ж. реляциялық модель'],
+['db','Access нысандары (7)','Кесте, сұраныс, форма, есеп, макрос, модуль, беттер'],
+['db','SQL: таңдау құрылымы','SELECT өрістер FROM кесте WHERE шарт ORDER BY өріс ASC/DESC'],
+['db','DELETE vs DROP','DELETE – жазбаларды; DROP – кестені толық жояды'],
+['ai','Мак-Каллок және Питтс','1943 ж. жасанды нейрон моделі'],
+['ai','Розенблатт','1957 ж. перцептрон'],
+['ai','Нейрон шығысы','S = Σxᵢwᵢ; S ≥ шек ⇒ 1, әйтпесе 0'],
+['ai','Машиналық оқыту түрлері','Мұғаліммен, мұғалімсіз, күшейтілген'],
+['tech','VR vs AR','VR – толық виртуалды әлем; AR – шынайы әлемге виртуалды нысан қосу'],
+['tech','Гипервизор 1-тип / 2-тип','1 – құрылғыда (ESXi, Hyper-V); 2 – ОЖ үстінде (VirtualBox)'],
+['tech','Мур заңы','Транзисторлар саны ~2 жыл сайын екі есе артады'],
+['biz','Блокчейн негізгі компоненттері','Блоктар тізбегі, peer-to-peer желі, консенсус тетігі'],
+['biz','Crowdfunding','Интернет арқылы көп адамнан қаражат жинау (Kickstarter, IndieGoGo)'],
+['biz','MVP','Минималды өміршең өнім']
+];
+
+</script>
+<script>
+// ===================== КӨМЕКШІ =====================
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const topicById = id => TOPICS.find(t=>t.id===id);
+const LETTERS = 'ABCDEF';
+
+// ===================== САҚТАУ =====================
+const KEY='entInfoPrep_v1';
+let S = {read:{},best:{},cards:{},wrong:{},exams:[],solved:0,days:[]};
+try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function markDay(){ const d=new Date().toISOString().slice(0,10); if(!S.days.includes(d)){S.days.push(d); if(S.days.length>400)S.days.shift(); save();} }
+function streak(){ let n=0; const d=new Date(); for(;;){ const k=d.toISOString().slice(0,10); if(S.days.includes(k)){n++; d.setDate(d.getDate()-1);} else break; } return n; }
+
+// Сұрақтарды бірыңғай пішімге келтіру
+const QS = Q.map((x,i)=>({id:'q'+i,t:x[0],q:x[1],o:x[2],a:[x[3]],e:x[4],multi:false}));
+const MQS = MQ.map((x,i)=>({id:'m'+i,t:x[0],q:x[1],o:x[2],a:x[3],e:x[4],multi:true}));
+const ALLQ = [...QS,...MQS];
+const qById = id => ALLQ.find(q=>q.id===id);
+const isCode = s => /\n|print\(|range\(|def |lambda|\[\d|=\s*\[/.test(s);
+
+function topicStats(id){
+  const cards = CARDS.map((c,i)=>[c,i]).filter(([c])=>c[0]===id);
+  const learned = cards.filter(([c,i])=>(S.cards[i]||0)>=3).length;
+  return {read:!!S.read[id], best:S.best[id]??null, cards:cards.length, learned, nq:QS.filter(q=>q.t===id).length};
+}
+function topicPct(id){
+  const s=topicStats(id); let p=0;
+  if(s.read) p+=25;
+  if(s.best!==null) p+=Math.round(s.best*0.5);
+  if(s.cards) p+=Math.round(25*s.learned/s.cards);
+  return Math.min(100,p);
+}
+function overall(){ return Math.round(TOPICS.reduce((a,t)=>a+topicPct(t.id),0)/TOPICS.length); }
+
+// ===================== НАВИГАЦИЯ =====================
+const VIEWS = [['home','Басты'],['topics','Теория'],['cards','Карточкалар'],['quiz','Тест'],['trainer','Тренажер'],['exam','ЕНТ сынағы'],['mist','Қателер']];
+let view='home', timerInt=null;
+function ask(msg,yes){
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="card fade"><h3>${msg}</h3><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-n>Жоқ</button><button class="btn pri" data-y>Иә</button></div></div>`;
+  m.querySelector('[data-n]').onclick=()=>m.remove(); m.onclick=e=>{if(e.target===m)m.remove();};
+  m.querySelector('[data-y]').onclick=()=>{m.remove();yes();};
+  document.body.appendChild(m); m.querySelector('[data-y]').focus();
+}
+function go(v,arg){
+  if(timerInt && v!=='exam-run'){ return ask('Сынақ аяқталмады. Шығасыз ба?',()=>{clearInterval(timerInt);timerInt=null;go(v,arg);}); }
+  view=v; renderTabs(); window.scrollTo(0,0);
+  ({home:Home,topics:Topics,topic:Topic,cards:Cards,quiz:QuizSetup,trainer:Trainer,exam:ExamSetup,mist:Mistakes})[v](arg);
+}
+function renderTabs(){
+  const base = view==='topic'?'topics':view;
+  $('#tabs').innerHTML = VIEWS.map(([k,l])=>`<button class="${k===base?'on':''}" onclick="go('${k}')">${l}${k==='mist'&&Object.keys(S.wrong).length?` <span class="pill bad">${Object.keys(S.wrong).length}</span>`:''}</button>`).join('');
+}
+
+function ring(p,label){
+  const r=54,c=2*Math.PI*r;
+  return `<svg class="ring" viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/>
+  <circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 66 66)"/>
+  <text x="66" y="66" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${p}%</text>
+  <text x="66" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">${label}</text></svg>`;
+}
+
+// ===================== БАСТЫ БЕТ =====================
+function Home(){
+  const last=S.exams.slice(-1)[0], best=S.exams.reduce((m,e)=>Math.max(m,e.score),0);
+  const weak = TOPICS.map(t=>({t,p:topicPct(t.id)})).sort((a,b)=>a.p-b.p).slice(0,3);
+  const due = CARDS.filter((c,i)=>(S.cards[i]||0)<3).length;
+  app.innerHTML = `<div class="fade">
+  <div class="hero">
+    <div class="card">
+      <span class="pill gold">Бейіндік пән · 40 тапсырма · 50 балл</span>
+      <h1 style="margin-top:12px">Информатикадан максимал балға дайындал</h1>
+      <p class="sub" style="margin-bottom:18px">Теорияны оқы → карточкалармен бекіт → тақырыптық тест → тренажерде есеп шығар → толық ЕНТ сынағын тапсыр. Қателер автоматты түрде жиналады.</p>
+      <div class="row"><button class="btn pri" onclick="go('exam')">ЕНТ сынағын бастау</button><button class="btn" onclick="go('quiz')">Жылдам тест</button><button class="btn" onclick="go('trainer')">Тренажер</button></div>
+    </div>
+    <div class="card row" style="justify-content:center;gap:22px">
+      ${ring(overall(),'жалпы прогресс')}
+      <div class="grid" style="gap:8px">
+        <div><b>${streak()}</b> <span class="muted">күн қатарынан</span></div>
+        <div><b>${S.solved}</b> <span class="muted">шешілген тапсырма</span></div>
+        <div><b>${best||'—'}</b><span class="muted">/50 ең жақсы сынақ</span></div>
+        <div><b>${due}</b> <span class="muted">карточка қайталауға</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="card stat"><div class="n">${TOPICS.length}</div><div class="l">тақырып</div></div>
+    <div class="card stat"><div class="n">${ALLQ.length}</div><div class="l">тест сұрағы</div></div>
+    <div class="card stat"><div class="n">${CARDS.length}</div><div class="l">карточка</div></div>
+    <div class="card stat"><div class="n">∞</div><div class="l">тренажер есептері</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Әлсіз тақырыптар</h3><p class="muted" style="margin-top:0;font-size:14px">Осыдан баста – балды ең тез көтеретін жер</p>
+      ${weak.map(({t,p})=>`<div class="list-item" style="align-items:center;cursor:pointer" onclick="go('topic','${t.id}')"><span style="font-size:20px">${t.ico}</span><div class="sp"><div style="font-weight:600;font-size:15px">${t.title}</div><div class="prog" style="margin-top:6px"><i style="width:${p}%"></i></div></div><span class="muted" style="font-size:14px">${p}%</span></div>`).join('')}
+    </div>
+    <div class="card"><h3>ЕНТ құрылымы (бейіндік пән)</h3>
+      <div class="list-item"><span class="pill">1–30</span><div>Бір дұрыс жауапты тапсырмалар · <b>1 балл</b></div></div>
+      <div class="list-item"><span class="pill gold">31–40</span><div>Бір немесе бірнеше дұрыс жауап · <b>2 балл</b> (бір қате – 1 балл)</div></div>
+      <div class="list-item"><span class="pill ok">Кеңес</span><div class="muted" style="font-size:15px">Есептеу тапсырмалары (санау жүйесі, ақпарат көлемі, логика, Python коды) – ең сенімді балл. Тренажерде күніне 15–20 есеп шығар.</div></div>
+      ${last?`<div class="list-item"><span class="pill">Соңғы</span><div>${last.score}/50 · ${last.date}</div></div>`:''}
+    </div>
+  </div></div>`;
+}
+
+// ===================== ТЕОРИЯ =====================
+function Topics(){
+  const groups=[...new Set(TOPICS.map(t=>t.group))];
+  app.innerHTML=`<div class="fade"><h1>Теория</h1><p class="sub">Материалдағы барлық тақырыптардың қысқа конспектісі: анықтамалар, формулалар, кестелер.</p>
+  ${groups.map(g=>`<div class="grp">${g}</div><div class="grid g2">${TOPICS.filter(t=>t.group===g).map(t=>{const s=topicStats(t.id),p=topicPct(t.id);return `
+    <button class="card topic" onclick="go('topic','${t.id}')"><div class="ic">${t.ico}</div><div class="sp">
+      <div class="t">${t.title}</div><div class="prog"><i style="width:${p}%"></i></div>
+      <div class="m">${s.read?'<span class="pill ok">оқылды</span>':''}${s.best!==null?`<span class="pill">тест ${s.best}%</span>`:''}<span>${s.nq} сұрақ · ${s.cards} карточка</span></div>
+    </div></button>`}).join('')}</div>`).join('')}</div>`;
+}
+function Topic(id){
+  const t=topicById(id), i=TOPICS.indexOf(t), prev=TOPICS[i-1], next=TOPICS[i+1];
+  app.innerHTML=`<div class="fade theory"><button class="back" onclick="go('topics')">← Барлық тақырыптар</button>
+  <span class="pill">${t.group}</span><h1 style="margin-top:8px">${t.ico} ${t.title}</h1>
+  <div class="card" style="margin-top:16px">${t.theory}</div>
+  <div class="card row" style="margin-top:16px">
+    <button class="btn ${S.read[id]?'':'pri'}" id="rd" onclick="S.read['${id}']=!S.read['${id}'];save();markDay();go('topic','${id}')">${S.read[id]?'✓ Оқылды':'Оқыдым деп белгілеу'}</button>
+    <button class="btn" onclick="startQuiz(['${id}'],10)">Осы тақырып бойынша тест</button>
+    <button class="btn" onclick="cardTopic='${id}';go('cards')">Карточкалар</button>
+  </div>
+  <div class="row" style="margin-top:14px">${prev?`<button class="btn sm" onclick="go('topic','${prev.id}')">← ${prev.title}</button>`:''}<span class="sp"></span>${next?`<button class="btn sm" onclick="go('topic','${next.id}')">${next.title} →</button>`:''}</div></div>`;
+}
+
+// ===================== КАРТОЧКАЛАР (Лейтнер) =====================
+let cardTopic='all', deck=[], deckPos=0;
+function buildDeck(){
+  const idx=CARDS.map((c,i)=>i).filter(i=>cardTopic==='all'||CARDS[i][0]===cardTopic);
+  deck = shuffle(idx).sort((a,b)=>(S.cards[a]||0)-(S.cards[b]||0)); deckPos=0;
+}
+function Cards(){ buildDeck(); drawCard(); }
+function drawCard(){
+  const ids=['all',...TOPICS.map(t=>t.id)];
+  const head=`<h1>Карточкалар</h1><p class="sub">Лейтнер жүйесі: «Білемін» – карточка келесі қорапқа өтеді, «Қайталау» – 1-қорапқа қайтады. 3-қораптан жоғарылар «меңгерілген» саналады.</p>
+  <div class="row" style="margin-bottom:18px"><select class="ans" onchange="cardTopic=this.value;Cards()">${ids.map(id=>`<option value="${id}" ${id===cardTopic?'selected':''}>${id==='all'?'Барлық тақырыптар':topicById(id).title}</option>`).join('')}</select>
+  <span class="muted">${deck.filter(i=>(S.cards[i]||0)>=3).length} / ${deck.length} меңгерілді</span></div>`;
+  if(deckPos>=deck.length){ app.innerHTML=`<div class="fade">${head}<div class="card" style="text-align:center;padding:40px"><div class="big">✓</div><h2 style="margin-top:14px">Топтама аяқталды</h2><button class="btn pri" onclick="Cards()">Қайтадан</button></div></div>`; return; }
+  const i=deck[deckPos], c=CARDS[i], box=S.cards[i]||0;
+  app.innerHTML=`<div class="fade">${head}
+  <div class="muted" style="text-align:center;margin-bottom:10px;font-size:14px">${deckPos+1} / ${deck.length} · ${topicById(c[0]).title}</div>
+  <div class="flash" id="fl" onclick="this.classList.toggle('flip')"><div class="in"><div class="f">${esc(c[1])}<div style="position:absolute;bottom:14px;font-size:13px;color:var(--muted);font-weight:400">аудару үшін бас</div></div><div class="b">${esc(c[2])}</div></div></div>
+  <div class="boxes">${[1,2,3,4,5].map(b=>`<span class="${box>=b?'on':''}">${b}</span>`).join('')}</div>
+  <div class="row" style="justify-content:center"><button class="btn" onclick="rate(${i},0)">↺ Қайталау</button><button class="btn pri" onclick="rate(${i},1)">✓ Білемін</button></div></div>`;
+}
+function rate(i,ok){ S.cards[i]= ok?Math.min(5,(S.cards[i]||0)+1):0; save(); markDay(); deckPos++; drawCard(); }
+document.addEventListener('keydown',e=>{
+  if(view==='cards'){ if(e.code==='Space'){e.preventDefault();$('#fl')&&$('#fl').classList.toggle('flip');} if(e.key==='ArrowRight'&&deck[deckPos]!==undefined)rate(deck[deckPos],1); if(e.key==='ArrowLeft'&&deck[deckPos]!==undefined)rate(deck[deckPos],0); }
+  if(view==='quiz-run'&&QZ&&!QZ.answered&&/^[1-6]$/.test(e.key)){ const b=document.querySelectorAll('.opt')[+e.key-1]; b&&b.click(); }
+  if(view==='quiz-run'&&QZ&&QZ.answered&&e.key==='Enter'){ nextQ(); }
+});
+
+// ===================== ТАҚЫРЫПТЫҚ ТЕСТ =====================
+let QZ=null, quizSel=new Set();
+function QuizSetup(){
+  app.innerHTML=`<div class="fade"><h1>Тест</h1><p class="sub">Тақырыпты таңда да, жауап бергеннен кейін бірден түсіндірмесін көр. Пернетақта: 1–4 – жауап, Enter – келесі.</p>
+  <div class="card"><h3>Тақырыптар</h3><div class="chips" style="margin:12px 0 18px">
+   <button class="chip ${quizSel.size===0?'on':''}" onclick="quizSel.clear();QuizSetup()">Аралас (барлығы)</button>
+   ${TOPICS.map(t=>`<button class="chip ${quizSel.has(t.id)?'on':''}" onclick="quizSel.has('${t.id}')?quizSel.delete('${t.id}'):quizSel.add('${t.id}');QuizSetup()">${t.ico} ${t.title}</button>`).join('')}
+  </div><div class="row"><span class="muted">Сұрақ саны:</span>${[10,20,30].map(n=>`<button class="btn sm ${n===10?'pri':''}" onclick="startQuiz([...quizSel],${n})">${n}</button>`).join('')}</div></div></div>`;
+}
+function startQuiz(topics,n,list){
+  let pool = list || ALLQ.filter(q=>!topics.length||topics.includes(q.t));
+  QZ={list:shuffle(pool).slice(0,n),i:0,score:0,max:0,topics,answered:false,per:{}};
+  view='quiz-run'; renderTabs(); drawQ();
+}
+function optOrder(q){ if(!q._ord) q._ord=shuffle(q.o.map((_,i)=>i)); return q._ord; }
+function drawQ(){
+  const q=QZ.list[QZ.i]; q._ord=null; QZ.answered=false; QZ.sel=new Set();
+  const ord=optOrder(q), t=topicById(q.t);
+  app.innerHTML=`<div class="fade" style="max-width:760px;margin:0 auto">
+  <div class="q-head"><span>${QZ.i+1} / ${QZ.list.length}</span><div class="prog sp"><i style="width:${QZ.i/QZ.list.length*100}%"></i></div><span>${QZ.score} балл</span></div>
+  <div class="card"><div class="row" style="margin-bottom:12px"><span class="pill">${t.ico} ${t.title}</span>${q.multi?'<span class="pill gold">бірнеше жауап · 2 балл</span>':''}</div>
+  <div class="q-text ${isCode(q.q)?'code':''}">${esc(q.q)}</div>
+  <div class="opts">${ord.map((oi,k)=>`<button class="opt" data-i="${oi}" onclick="${q.multi?`toggleOpt(this)`:`answer([${oi}])`}"><span class="k">${LETTERS[k]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div>
+  ${q.multi?`<div class="row" style="margin-top:14px"><button class="btn pri" id="chk" onclick="answer([...QZ.sel])">Тексеру</button></div>`:''}
+  <div id="ex"></div></div></div>`;
+}
+function toggleOpt(b){ const i=+b.dataset.i; QZ.sel.has(i)?QZ.sel.delete(i):QZ.sel.add(i); b.classList.toggle('sel'); }
+function scoreMulti(q,sel){ const c=new Set(q.a); let err=0; q.o.forEach((_,i)=>{ if(c.has(i)!==sel.includes(i)) err++; }); return err===0?2:err===1?1:0; }
+function answer(sel){
+  if(QZ.answered) return; QZ.answered=true;
+  const q=QZ.list[QZ.i]; const pts = q.multi?scoreMulti(q,sel):(sel[0]===q.a[0]?1:0); const max=q.multi?2:1;
+  QZ.score+=pts; QZ.max+=max; S.solved++;
+  QZ.per[q.t]=QZ.per[q.t]||[0,0]; QZ.per[q.t][0]+=pts; QZ.per[q.t][1]+=max;
+  if(pts<max) S.wrong[q.id]=(S.wrong[q.id]||0)+1; else if(S.wrong[q.id]) delete S.wrong[q.id];
+  save(); markDay();
+  document.querySelectorAll('.opt').forEach(b=>{ const i=+b.dataset.i; b.disabled=true; b.classList.remove('sel'); if(q.a.includes(i)) b.classList.add('ok'); else if(sel.includes(i)) b.classList.add('bad'); });
+  const c=$('#chk'); if(c) c.remove();
+  $('#ex').innerHTML=`<div class="expl fade"><b class="${pts===max?'ok':'bad'}">${pts===max?'Дұрыс!':pts>0?'Жартылай дұрыс (1 балл)':'Қате'}</b> ${esc(q.e)}</div>
+  <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn pri" onclick="nextQ()">${QZ.i+1<QZ.list.length?'Келесі →':'Нәтиже'}</button></div>`;
+}
+function nextQ(){ QZ.i++; if(QZ.i<QZ.list.length) drawQ(); else quizResult(); }
+function quizResult(){
+  const pct=Math.round(QZ.score/QZ.max*100);
+  Object.entries(QZ.per).forEach(([t,[a,m]])=>{ if(m>=3){ const p=Math.round(a/m*100); S.best[t]=Math.max(S.best[t]??0,p);} }); save();
+  QZ=null; view='quiz'; renderTabs();
+  app.innerHTML=`<div class="fade card" style="max-width:560px;margin:0 auto;text-align:center;padding:36px">
+  <div class="big" style="color:${pct>=80?'var(--ok)':pct>=50?'var(--gold)':'var(--bad)'}">${pct}%</div>
+  <h2 style="margin-top:12px">${pct>=90?'Керемет! Максимал балға жақынсың':pct>=70?'Жақсы нәтиже':pct>=50?'Жаман емес, бірақ қайталау керек':'Теорияны қайта оқып шық'}</h2>
+  <p class="muted">Қате кеткен сұрақтар «Қателер» бөліміне жиналды.</p>
+  <div class="row" style="justify-content:center"><button class="btn pri" onclick="go('quiz')">Жаңа тест</button><button class="btn" onclick="go('mist')">Қателермен жұмыс</button></div></div>`;
+}
+
+// ===================== ТРЕНАЖЕР (генераторлар) =====================
+const GENS = {
+  conv:{name:'Санау жүйелері',ico:'🔢',gen(){
+    const bases=[2,8,16,10]; let from,to; do{from=pick(bases);to=pick(bases);}while(from===to||(from!==10&&to!==10&&Math.random()<.5));
+    const n=rnd(9,from===2||to===2?255:999); const nm={2:'₂',8:'₈',10:'₁₀',16:'₁₆'};
+    return {q:`${n.toString(from).toUpperCase()}${nm[from]} = ?${nm[to]}`, a:n.toString(to).toUpperCase(), h:to===10?'Әр разрядты негіздің дәрежесіне көбейтіп қос.':from===10?'Негізге бөліп, қалдықтарды кері ретпен жаз.':'Алдымен ондыққа, сосын керек жүйеге (немесе екілік арқылы топтау).'};
+  }},
+  vol:{name:'Ақпарат көлемі',ico:'📏',gen(){
+    const t=rnd(0,2);
+    if(t===0){ const i=rnd(1,8),N=2**i; return {q:`Алфавит қуаттылығы N = ${N}. Бір символдың ақпараттық салмағы неше бит?`,a:String(i),h:`N = 2ⁱ ⇒ ${N} = 2^${i}`}; }
+    if(t===1){ const i=pick([3,4,5,6,7,8]),N=2**i,K=pick([8,16,32,64,128,256,400,512,800,1024]); const I=K*i;
+      return {q:`${N} символды алфавитпен жазылған ${K} символды хабардың көлемі неше БАЙТ?`,a:String(I/8),h:`i = ${i} бит, I = ${K}·${i} = ${I} бит = ${I/8} байт`}; }
+    const N=rnd(17,250); const i=Math.ceil(Math.log2(N));
+    return {q:`Алфавитте ${N} символ бар. Бір символды кодтауға қажетті ең аз бит саны?`,a:String(i),h:`2^${i-1} = ${2**(i-1)} < ${N} ≤ ${2**i} = 2^${i}`};
+  }},
+  unit:{name:'Өлшем бірліктері',ico:'⚖',gen(){
+    const items=[['бит',0],['байт',3],['Кбайт',13],['Мбайт',23],['Гбайт',33]];
+    let a,b; do{a=rnd(0,4);b=rnd(0,4);}while(a===b);
+    const big=Math.max(a,b), small=Math.min(a,b); const diff=items[big][1]-items[small][1];
+    if(a>b){ const k=rnd(1,8); return {q:`${k} ${items[a][0]} = ? ${items[b][0]}  (2-нің дәрежесімен де жазуға болады, мыс. 2^13)`,a:String(k*2**diff),alt:k===1?['2^'+diff]:[],h:`Үлкеннен кішіге – көбейту: ${k}·2^${diff}`}; }
+    const k=rnd(1,8); return {q:`${k*2**diff} ${items[a][0]} = ? ${items[b][0]}`,a:String(k),h:`Кішіден үлкенге – бөлу: ${k*2**diff} / 2^${diff}`};
+  }},
+  logic:{name:'Логикалық өрнектер',ico:'⊕',gen(){
+    const v={A:rnd(0,1),B:rnd(0,1),C:rnd(0,1)};
+    const forms=[['A ∧ B ∨ C',(a,b,c)=>(a&&b)||c],['¬A ∨ B ∧ C',(a,b,c)=>!a||(b&&c)],['(A ∨ B) ∧ ¬C',(a,b,c)=>(a||b)&&!c],['A → B',(a,b)=>!a||b],['¬(A ∧ B) ∨ C',(a,b,c)=>!(a&&b)||c],['A ⊕ B',(a,b)=>a!==b],['(A → B) ∧ C',(a,b,c)=>(!a||b)&&c],['A ↔ ¬B',(a,b)=>a===(1-b)],['¬A ∧ ¬B ∨ C',(a,b,c)=>(!a&&!b)||c],['(A ∨ C) → B',(a,b,c)=>!(a||c)||b]];
+    const [f,fn]=pick(forms); const r=fn(v.A,v.B,v.C)?1:0;
+    return {q:`A = ${v.A}, B = ${v.B}, C = ${v.C}\n${f} = ?  (0 немесе 1)`,a:String(r),h:'Реті: жақша → ¬ → ∧ → ∨/⊕ → → → ↔. A→B тек 1→0 болғанда 0.'};
+  }},
+  py:{name:'Python: нәтижені тап',ico:'🐍',gen(){
+    const t=rnd(0,9);
+    if(t===0){const a=rnd(10,99),b=rnd(2,9); return {q:`print(${a} // ${b}, ${a} % ${b})`,a:`${Math.floor(a/b)} ${a%b}`,h:'// – бүтін бөлігі, % – қалдық. Жауапты бос орынмен жаз.'};}
+    if(t===1){const a=rnd(0,4),b=rnd(6,12),c=rnd(2,3); let s=0; for(let i=a;i<b;i+=c)s+=i; return {q:`s = 0\nfor i in range(${a}, ${b}, ${c}):\n    s += i\nprint(s)`,a:String(s),h:`i: ${[...Array(Math.ceil((b-a)/c))].map((_,k)=>a+k*c).join(', ')}`};}
+    if(t===2){const w=pick(['informatika','python','algoritm','kompyuter','massiv']); const i=rnd(0,2),j=rnd(5,w.length),k=pick([1,2]); let r=''; for(let x=i;x<j;x+=k)r+=w[x]; return {q:`s = "${w}"\nprint(s[${i}:${j}${k>1?':'+k:''}])`,a:r,h:'Индекс 0-ден, соңғы шекара кірмейді.'};}
+    if(t===3){const n=rnd(3,7); let p=1; for(let i=1;i<=n;i++)p*=i; return {q:`def f(n):\n    if n == 0: return 1\n    return n * f(n - 1)\nprint(f(${n}))`,a:String(p),h:`${n}! – факториал`};}
+    if(t===4){const k=rnd(2,4), lim=rnd(30,200); let x=1,c=0; while(x<lim){x*=k;c++;} return {q:`x = 1\nc = 0\nwhile x < ${lim}:\n    x *= ${k}\n    c += 1\nprint(x, c)`,a:`${x} ${c}`,h:'Әр қадамда x-ті көбейт, шартты тексер.'};}
+    if(t===5){const a=[rnd(1,9),rnd(1,9),rnd(1,9),rnd(1,9),rnd(1,9)]; return {q:`a = [${a.join(', ')}]\nprint(sum(a) - max(a) + min(a))`,a:String(a.reduce((x,y)=>x+y)-Math.max(...a)+Math.min(...a)),h:'sum – қосынды, max/min.'};}
+    if(t===6){const w=pick(['banana','abracadabra','mississippi','alakazam']),ch=pick([...new Set(w)]); return {q:`print("${w}".count("${ch}") + "${w}".find("${ch}"))`,a:String(w.split(ch).length-1+w.indexOf(ch)),h:'count – саны, find – бірінші индекс.'};}
+    if(t===7){const n=rnd(3,5); let c=0; for(let i=0;i<n;i++)for(let j=i;j<n;j++)c++; return {q:`c = 0\nfor i in range(${n}):\n    for j in range(i, ${n}):\n        c += 1\nprint(c)`,a:String(c),h:'Ішкі цикл n−i рет орындалады.'};}
+    if(t===8){const n=rnd(5,9); const f=[1,1]; while(f.length<n)f.push(f[f.length-1]+f[f.length-2]); return {q:`a, b = 1, 1\nfor i in range(${n-2}):\n    a, b = b, a + b\nprint(b)`,a:String(f[n-1]),h:'Фибоначчи: 1, 1, 2, 3, 5, 8, 13…'};}
+    const a=rnd(12,60),b=rnd(12,60); const g=(x,y)=>y?g(y,x%y):x; return {q:`a, b = ${a}, ${b}\nwhile b:\n    a, b = b, a % b\nprint(a)`,a:String(g(a,b)),h:'Евклид алгоритмі – ЕҮОБ.'};
+  }},
+  img:{name:'Графика көлемі',ico:'🖼',gen(){
+    const i=pick([1,2,4,8,16,24]); const K=2**i; const [x,y]=pick([[64,64],[128,128],[256,128],[320,240],[640,480],[800,600],[1024,768]]);
+    if(Math.random()<.5) return {q:`${K} түсті палитра. Бір пиксельге неше бит қажет?`,a:String(i),h:`K = 2ⁱ ⇒ ${K} = 2^${i}`};
+    return {q:`${x}×${y} рұқсаттылықтағы ${K} түсті суреттің көлемі неше БАЙТ?`,a:String(x*y*i/8),h:`i = ${i} бит; V = ${x}·${y}·${i} / 8 = ${x*y*i/8} байт`};
+  }}
+};
+let TR=null;
+function Trainer(kind){
+  if(!kind){
+    app.innerHTML=`<div class="fade"><h1>Тренажер</h1><p class="sub">Шексіз генерацияланатын есептер. ЕНТ-тегі есептеу тапсырмаларының негізгі түрлері.</p>
+    <div class="grid g3">${Object.entries(GENS).map(([k,g])=>`<button class="card topic" onclick="Trainer('${k}')"><div class="ic">${g.ico}</div><div><div class="t">${g.name}</div><div class="m">${S['tr_'+k]||0} дұрыс шешілді</div></div></button>`).join('')}</div></div>`;
+    return;
+  }
+  TR={kind,ok:0,n:0}; trNext();
+}
+function trNext(){
+  const g=GENS[TR.kind]; TR.p=g.gen();
+  app.innerHTML=`<div class="fade" style="max-width:640px;margin:0 auto"><button class="back" onclick="Trainer()">← Тренажерлер</button>
+  <div class="q-head"><span class="pill">${g.ico} ${g.name}</span><span class="sp"></span><span>${TR.ok} / ${TR.n} дұрыс</span></div>
+  <div class="card"><div class="q-text code">${esc(TR.p.q)}</div>
+  <form class="row" onsubmit="event.preventDefault();trCheck()"><input class="ans" id="tra" autocomplete="off" placeholder="Жауабың"><button class="btn pri">Тексеру</button><button type="button" class="btn" onclick="trCheck(true)">Жауабын көру</button></form>
+  <div id="trx"></div></div></div>`;
+  $('#tra').focus();
+}
+function norm(s){ return String(s).trim().toUpperCase().replace(/\s+/g,' ').replace(/^0+(?=\w)/,'').replace(',','.'); }
+function trCheck(reveal){
+  if(TR.done) return trNext();
+  const v=norm($('#tra').value); const ok=!reveal && (v===norm(TR.p.a) || (TR.p.alt||[]).map(norm).includes(v));
+  TR.n++; if(ok){TR.ok++; S['tr_'+TR.kind]=(S['tr_'+TR.kind]||0)+1; S.solved++;} save(); markDay(); TR.done=true;
+  $('#trx').innerHTML=`<div class="expl fade"><b class="${ok?'ok':'bad'}">${ok?'Дұрыс!':'Дұрыс жауап: '+esc(TR.p.a)}</b><br><span class="muted">${esc(TR.p.h)}</span></div>
+  <div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn pri" id="trn" onclick="TR.done=false;trNext()">Келесі есеп →</button></div>`;
+  $('#trn').focus();
+  TR.done=true;
+}
+
+// ===================== ЕНТ СЫНАҒЫ =====================
+let EX=null;
+function ExamSetup(){
+  const hist=S.exams.slice(-8).reverse();
+  app.innerHTML=`<div class="fade"><h1>ЕНТ сынағы</h1><p class="sub">Нақты форматқа жақын: 30 бір жауапты + 10 бірнеше жауапты тапсырма, барлығы 50 балл. Тапсырмалар барлық тақырыптардан кездейсоқ таңдалады.</p>
+  <div class="grid g2"><div class="card"><h3>Ережелер</h3>
+    <div class="list-item"><span class="pill">1–30</span><div>Бір дұрыс жауап – 1 балл</div></div>
+    <div class="list-item"><span class="pill gold">31–40</span><div>Бірнеше дұрыс жауап – 2 балл; бір қате (артық не жетпейтін) – 1 балл; екі және одан көп қате – 0</div></div>
+    <div class="list-item"><span class="pill ok">⏱</span><div>Уақыт: 80 минут. Тапсырмалар арасында еркін ауысуға болады.</div></div>
+    <div class="row" style="margin-top:14px"><button class="btn pri" onclick="startExam()">Сынақты бастау</button></div></div>
+  <div class="card"><h3>Нәтижелер тарихы</h3>${hist.length?hist.map(e=>`<div class="list-item" style="align-items:center"><div class="sp">${e.date}</div><div class="prog" style="width:120px"><i style="width:${e.score*2}%"></i></div><b style="width:52px;text-align:right">${e.score}/50</b></div>`).join(''):'<p class="muted">Әзірге сынақ тапсырылмаған.</p>'}</div></div></div>`;
+}
+function startExam(){
+  // тақырыптар бойынша теңгерімді іріктеу
+  const byT={}; shuffle(QS).forEach(q=>{(byT[q.t]=byT[q.t]||[]).push(q)});
+  const singles=[]; let k=0; const keys=shuffle(Object.keys(byT));
+  while(singles.length<30){ const t=keys[k++%keys.length]; if(byT[t].length) singles.push(byT[t].pop()); }
+  const multis=shuffle(MQS).slice(0,10);
+  EX={list:[...shuffle(singles),...multis].map(q=>({...q,_ord:shuffle(q.o.map((_,i)=>i))})),ans:{},i:0,end:Date.now()+80*60000,done:false};
+  view='exam-run'; renderTabs();
+  timerInt=setInterval(()=>{ const t=$('#tm'); if(!t) return; const s=Math.max(0,Math.round((EX.end-Date.now())/1000)); t.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; if(s<=0) finishExam(true); },1000);
+  drawEx();
+}
+function fmtLeft(){ const s=Math.max(0,Math.round((EX.end-Date.now())/1000)); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function drawEx(){
+  const q=EX.list[EX.i], sel=EX.ans[EX.i]||[], t=topicById(q.t);
+  app.innerHTML=`<div class="fade">
+  <div class="row" style="margin-bottom:14px"><h2 style="margin:0">Тапсырма ${EX.i+1} / 40</h2><span class="sp"></span>${EX.done?`<span class="pill">${EX.score}/50</span>`:`<span class="timer" id="tm">${fmtLeft()}</span><button class="btn sm gold" onclick="ask('Сынақты аяқтайсыз ба?',()=>finishExam())">Аяқтау</button>`}</div>
+  <div class="card"><div class="row" style="margin-bottom:12px"><span class="pill">${t.title}</span>${q.multi?'<span class="pill gold">бірнеше жауап · 2 балл</span>':''}</div>
+  <div class="q-text ${isCode(q.q)?'code':''}">${esc(q.q)}</div>
+  <div class="opts">${q._ord.map((oi,k)=>{ let cls=sel.includes(oi)?'sel':''; if(EX.done){cls=q.a.includes(oi)?'ok':sel.includes(oi)?'bad':'';} return `<button class="opt ${cls}" ${EX.done?'disabled':''} onclick="exPick(${oi})"><span class="k">${LETTERS[k]}</span><span>${esc(q.o[oi])}</span></button>`;}).join('')}</div>
+  ${EX.done?`<div class="expl">${esc(q.e)}</div>`:''}
+  <div class="row" style="margin-top:16px"><button class="btn" ${EX.i===0?'disabled':''} onclick="EX.i--;drawEx()">← Алдыңғы</button><span class="sp"></span><button class="btn pri" ${EX.i===39?'disabled':''} onclick="EX.i++;drawEx()">Келесі →</button></div></div>
+  <div class="navq">${EX.list.map((qq,i)=>{ let c=''; if(EX.done){const p=EX.pts[i],m=qq.multi?2:1; c=p===m?'ok':p>0?'half':'bad';} else if((EX.ans[i]||[]).length) c='done'; return `<button class="${c} ${i===EX.i?'cur':''}" onclick="EX.i=${i};drawEx()">${i+1}</button>`;}).join('')}</div>
+  ${EX.done?`<div class="row" style="margin-top:18px"><button class="btn pri" onclick="go('exam')">Сынақ бетіне</button><button class="btn" onclick="go('mist')">Қателермен жұмыс</button></div>`:''}</div>`;
+}
+function exPick(oi){
+  const q=EX.list[EX.i]; let s=EX.ans[EX.i]||[];
+  if(q.multi){ s=s.includes(oi)?s.filter(x=>x!==oi):[...s,oi]; } else s=[oi];
+  EX.ans[EX.i]=s; drawEx();
+}
+function finishExam(timeout){
+  clearInterval(timerInt); timerInt=null;
+  EX.pts=EX.list.map((q,i)=>{ const s=EX.ans[i]||[]; if(q.multi) return s.length?scoreMulti(q,s):0; return s[0]===q.a[0]?1:0; });
+  EX.score=EX.pts.reduce((a,b)=>a+b,0); EX.done=true;
+  EX.list.forEach((q,i)=>{ const m=q.multi?2:1; if(EX.pts[i]<m) S.wrong[q.id]=(S.wrong[q.id]||0)+1; });
+  S.exams.push({date:new Date().toLocaleDateString('kk-KZ'),score:EX.score}); S.solved+=40; save(); markDay();
+  const per={}; EX.list.forEach((q,i)=>{ per[q.t]=per[q.t]||[0,0]; per[q.t][0]+=EX.pts[i]; per[q.t][1]+=q.multi?2:1; });
+  const weak=Object.entries(per).filter(([t,[a,m]])=>a<m).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).slice(0,5);
+  view='exam-run'; renderTabs();
+  app.innerHTML=`<div class="fade"><div class="card" style="text-align:center;padding:34px;margin-bottom:16px">
+   ${timeout?'<span class="pill bad">Уақыт бітті</span>':''}
+   <div class="big" style="margin-top:10px;color:${EX.score>=45?'var(--ok)':EX.score>=30?'var(--gold)':'var(--bad)'}">${EX.score}<span style="font-size:28px;color:var(--muted)">/50</span></div>
+   <p class="muted">1–30: ${EX.pts.slice(0,30).reduce((a,b)=>a+b,0)}/30 · 31–40: ${EX.pts.slice(30).reduce((a,b)=>a+b,0)}/20</p>
+   <div class="row" style="justify-content:center"><button class="btn pri" onclick="EX.i=0;drawEx()">Жауаптарды талдау</button><button class="btn" onclick="go('exam')">Жаңа сынақ</button></div></div>
+   ${weak.length?`<div class="card"><h3>Қайталауға ұсынылатын тақырыптар</h3>${weak.map(([t,[a,m]])=>`<div class="list-item" style="align-items:center;cursor:pointer" onclick="go('topic','${t}')"><span>${topicById(t).ico}</span><div class="sp">${topicById(t).title}</div><span class="pill bad">${a}/${m}</span></div>`).join('')}</div>`:''}</div>`;
+}
+
+// ===================== ҚАТЕЛЕР =====================
+function Mistakes(){
+  const ids=Object.keys(S.wrong).sort((a,b)=>S.wrong[b]-S.wrong[a]); const list=ids.map(qById).filter(Boolean);
+  app.innerHTML=`<div class="fade"><h1>Қателермен жұмыс</h1><p class="sub">Қате жауап берген сұрақтар осында жиналады. Дұрыс жауап берсең – тізімнен өшеді.</p>
+  ${list.length?`<div class="row" style="margin-bottom:16px"><button class="btn pri" onclick="startQuiz([],${Math.min(20,list.length)},${'MISTLIST'})">Қателерді қайта шешу (${list.length})</button><button class="btn sm" onclick="ask('Қателер тізімін тазалау керек пе?',()=>{S.wrong={};save();go('mist')})">Тазалау</button></div>
+  <div class="card">${list.map(q=>`<div class="list-item"><span class="pill bad">×${S.wrong[q.id]}</span><div class="sp"><div style="font-weight:600;white-space:pre-wrap">${esc(q.q)}</div><div style="margin-top:4px;font-size:15px"><span class="muted">Жауап:</span> <b style="color:var(--ok)">${q.a.map(i=>esc(q.o[i])).join('; ')}</b></div><div class="muted" style="font-size:14px">${esc(q.e)}</div></div></div>`).join('')}</div>`
+  :`<div class="card" style="text-align:center;padding:40px"><div class="big">🎯</div><h2 style="margin-top:12px">Қателер жоқ</h2><p class="muted">Тест немесе сынақ тапсырған соң қате сұрақтар осында пайда болады.</p><button class="btn pri" onclick="go('quiz')">Тест бастау</button></div>`}</div>`;
+}
+Object.defineProperty(window,'MISTLIST',{get(){return Object.keys(S.wrong).map(qById).filter(Boolean);}});
+
+go('home');
+</script>
+</body>
+</html>
